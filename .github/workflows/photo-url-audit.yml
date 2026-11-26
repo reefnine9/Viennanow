@@ -22,3 +22,4 @@ jobs:
           name: photo-url-audit
           path: artifacts/phase15/photo-url-report.json
           if-no-files-found: warn
+          retention-days: 1
