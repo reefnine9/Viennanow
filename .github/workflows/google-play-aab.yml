@@ -1,16 +1,5 @@
 name: Google Play signed AAB
 on:
-  push:
-    branches: [main]
-    paths:
-      - 'public/**'
-      - 'tests/**'
-      - 'scripts/**'
-      - 'functions/api/**'
-      - 'capacitor.config.ts'
-      - 'package.json'
-      - 'package-lock.json'
-      - '.github/workflows/google-play-aab.yml'
   workflow_dispatch:
     inputs:
       version_code:
@@ -153,4 +142,4 @@ jobs:
           name: viennanow-google-play-signed-aab
           path: android/app/build/outputs/bundle/release/*.aab
           if-no-files-found: error
-          retention-days: 7
+          retention-days: 3
