@@ -67,7 +67,7 @@ jobs:
         continue-on-error: true
         run: node scripts/deploy-qa.mjs --url=https://viennanow.pages.dev
       - uses: actions/upload-artifact@v4
-        if: always()
+        if: always() && github.event_name == 'workflow_dispatch'
         with:
           name: mobile-browser-qa
           path: |
@@ -86,3 +86,4 @@ jobs:
             artifacts/release-qa/
             artifacts/language-audit/
           if-no-files-found: warn
+          retention-days: 1
