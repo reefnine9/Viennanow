@@ -26,6 +26,7 @@ test('Nearby location follows live fixes, keeps tracking while browsing, and rec
       clearWatch(id) { cleared.push(id); }
     } },
     toast: message => notices.push(message),
+    distKm21: (a,b,c,d) => Math.hypot((c-a)*111,(d-b)*74),
     L: {
       latLng: (lat,lon) => [lat,lon],
       circle: () => ({ addTo() { return this; }, setLatLng() { return this; }, setRadius() { return this; }, remove() {} }),
