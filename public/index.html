@@ -2463,6 +2463,7 @@ function initMap(){
    vnSearchLayer=L.layerGroup().addTo(map);
    // Pinch/wheel zoom keeps following the GPS; deliberate dragging pauses camera following.
    map.on('dragstart boxzoomstart',vnBrowseMap);
+   map.on('zoomend',()=>{if(vnGpsFollowing&&vnMapLocation)vnGpsFocus(vnMapLocation);});
    target.addEventListener('keydown',e=>{if(e.key.startsWith('Arrow'))vnBrowseMap();});
   }
   const planId=section==='plan'?nearSelectedPlan31()?.id:null;
