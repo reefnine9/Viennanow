@@ -18,8 +18,8 @@ test('Nearby location follows live fixes, keeps tracking while browsing, and rec
   const watches = [];
   const context = {
     state: { tab: 'map', contentLang: 'en' },
-    map: { panTo: point => centers.push(Array.from(point)) },
-    document: { hidden: false, querySelector: () => null, addEventListener() {} },
+    map: { panTo: point => centers.push(Array.from(point)), latLngToContainerPoint: () => ({ distanceTo: () => 100 }), getSize: () => ({ x: 400, divideBy: () => [200,200] }) },
+    document: { hidden: false, querySelector: () => null, getElementById: () => null, addEventListener() {} },
     window: { addEventListener() {} },
     navigator: { geolocation: {
       watchPosition(success, error) { watches.push({ success, error }); return watches.length - 1; },
@@ -27,10 +27,12 @@ test('Nearby location follows live fixes, keeps tracking while browsing, and rec
     } },
     toast: message => notices.push(message),
     L: {
+      latLng: (lat,lon) => [lat,lon],
+      circle: () => ({ addTo() { return this; }, setLatLng() { return this; }, setRadius() { return this; }, remove() {} }),
       circleMarker(point, options) {
         assert.equal(options.fillColor, '#1684ed');
         dots.push(Array.from(point));
-        return { addTo() { return this; }, setLatLng(next) { dots.push(Array.from(next)); }, remove() {} };
+        return { addTo() { return this; }, on() { return this; }, bindTooltip() { return this; }, setLatLng(next) { dots.push(Array.from(next)); }, remove() {} };
       }
     }
   };
@@ -40,7 +42,8 @@ test('Nearby location follows live fixes, keeps tracking while browsing, and rec
     block('let vnGpsDot=', 'function initMap()'),
     block('function vnSuspendGps()', 'async function apiWalkingLeg(')
   ].join('\n'), context);
-  const send = (watch, latitude, longitude) => watch.success({ coords: { latitude, longitude } });
+  let nextTime = Date.now();
+  const send = (watch, latitude, longitude) => watch.success({ coords: { latitude, longitude, accuracy: 10 }, timestamp: nextTime += 1000 });
 
   context.useGps();
   send(watches[0], 48.20, 16.37);
