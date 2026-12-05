@@ -2395,7 +2395,7 @@ function vnAddBasemap(leafletMap){
    tile.onerror=error=>done(error,tile);
    tile.src=this.getTileUrl(coords);
   };
-  const timer=setTimeout(fallback,4000);
+  const timer=setTimeout(fallback,2200);
   timers.set(tile,timer);
   tile.alt='';
   tile.referrerPolicy=this.options.referrerPolicy;
