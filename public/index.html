@@ -946,7 +946,7 @@ state.guideTopic=null;state.settingsOpen=false;state.placeSearch=state.placeSear
 state.sightSection=state.sightSection||'all';if(!state.vnAllSightsCategory57){state.sightSection='all';state.sightDeckIndex=0;state.vnAllSightsCategory57=true;}state.foodSection=state.foodSection||'cafe';state.nearSection=state.nearSection||'map';state.nearRestFilter=['all','cafe','park'].includes(state.nearRestFilter)?state.nearRestFilter:'all';state.nearDiningSaved=!!state.nearDiningSaved;state.planSection=['premium','mine'].includes(state.planSection)?state.planSection:'premium';if(!state.vnCatalogMigration36){state.planSection='premium';state.vnCatalogMigration36=true;}state.sightDeckIndex=Number(state.sightDeckIndex)||0;state.foodDeckIndex=Number(state.foodDeckIndex)||0;state.sightQuery=state.sightQuery||'';state.foodQuery=state.foodQuery||'';state.homeGuide=false;state.manualPlan=state.manualPlan&&Array.isArray(state.manualPlan.days)?state.manualPlan:null;state.editDraft=null;state.editPreviewOpen=false;
 state.dayWindows=state.dayWindows&&typeof state.dayWindows==='object'?state.dayWindows:{};state.fixedEvents=Array.isArray(state.fixedEvents)?state.fixedEvents:[];state.planError='';state.eventDone=state.eventDone&&typeof state.eventDone==='object'?state.eventDone:{};
 state.skipped=state.skipped||{};state.liveOverrides=state.liveOverrides||{};state.liveHistory=Array.isArray(state.liveHistory)?state.liveHistory:[];state.livePending=state.livePending||{};state.livePreview=null;state.liveClock=state.liveClock||'15:30';state.fullPhoto=null;state.contentLang=state.contentLang==='en'?'en':'ko';state.routeOverrides=state.routeOverrides||{};state.diagnostics=state.diagnostics||{};state.routeEdit=null;state.routeApiError='';let routeBusy=false;let map=null,layerGroup=null,loadedFacilities={};
-let vnMapLocation=null,vnGpsEnabled=false,vnGpsFollowing=false,vnGpsWatch=null,vnGpsError=false,vnGpsWaiting=false;let fetchId=0,loadingFacility=null;
+let vnMapLocation=null,vnGpsEnabled=false,vnGpsFollowing=false,vnGpsWatch=null,vnGpsError=false,vnGpsWaiting=false,vnGpsLastTime=0;let fetchId=0,loadingFacility=null;
 const WC_CACHE_KEY='viennanow-wc-cache-v3';
 function wcCached(){try{const c=JSON.parse(localStorage.getItem(WC_CACHE_KEY)||'null');return c&&Array.isArray(c.points)&&c.points.length?{...c,status:'ok',stale:true}:null}catch{return null}}
 function wcStore(data){try{localStorage.setItem(WC_CACHE_KEY,JSON.stringify({status:'ok',points:data.points,updatedAt:new Date().toISOString()}))}catch{}}
@@ -2194,7 +2194,7 @@ function nearPage21(){
  const detailLabel=en?'Details':'상세';
  const rows=section==='saved'?items.map(p=>`<div class="near-row"><span>${h(en?(p.savedKind==='food'?(p.name?.en||p.name?.de||p.ko):(p.en||p.de||p.ko)):(p.ko||p.name?.de))}</span><button data-act="${p.savedKind==='food'?'vn48-food-open':'detail'}" data-id="${h(p.id)}">${detailLabel}</button></div>`).join(''):section==='stories'?VN52_STORIES.map(p=>`<div class="near-row"><span>${h(en?(p.name||p.title):p.title)}</span><button data-act="vn52-open" data-id="${h(p.id)}">${en?'Story':'이야기'}</button></div>`).join(''):section==='wc'?items.map(p=>`<div class="near-row"><span>${h(p.name||(en?'Public toilet':'공공화장실'))} · ${en?`approx. ${Math.round(p.meters||0)} m (straight line)`:`약 ${Math.round(p.meters||0)}m 직선`}</span><a class="near-footlink" target="_blank" rel="noopener noreferrer" href="${h(facilityRouteLink(p))}">${en?'Directions':'길찾기'}</a></div>`).join(''):section==='sights'?items.map(p=>`<div class="near-row"><span>${h(en?(p.en||p.de||p.ko):p.ko)}</span><button data-act="detail" data-id="${h(p.id)}">${detailLabel}</button></div>`).join(''):section==='food'?vn61FoodRecords().map(p=>`<div class="near-row"><span>${h(en?(p.name?.en||p.name?.de):p.name?.ko||p.name?.de)} <small>${(Number.isFinite(p.location?.lat)||VN48_FOOD_GEO[p.id])?(en?'Map pin available':'지도 핀 연결'):(en?'Location unverified':'위치 확인 전')}</small></span><button data-act="vn48-food-open" data-id="${h(p.id)}">${en?'Introduction':'소개'}</button><a target="_blank" rel="noopener noreferrer" href="${h(vn48FoodMapLink(p))}">Google Maps ↗</a></div>`).join(''):'';
  const note=section==='saved'?'찜한 장소 가운데 좌표가 확인된 곳만 지도에 표시합니다.':section==='stories'?'지도 핀을 누르면 역사 이야기가 열립니다. 위치는 참고 좌표이므로 정확한 건물은 주소 링크에서 확인하세요.':section==='wc'?(state.contentLang==='en'?'Locations are based on public data. Opening status is not checked in real time.':'공공데이터 위치이며 개방 여부는 실시간으로 확인되지 않습니다.'):section==='food'?'맛집 82곳의 목록을 연결했습니다. 지도 핀은 저장된 지도 좌표 또는 OpenStreetMap 이름이 일치한 식당만 표시합니다. 나머지는 아래 목록에서 Google 지도로 확인하세요. 지도 위치 제공: © OpenStreetMap contributors (ODbL).':section==='plan'?'번호는 방문 순서, 점선은 단순 연결선입니다. 실제 도보 경로가 아닙니다.':section==='sights'?'관광명소 핀은 일부 근사 좌표입니다. 실제 출입구를 확인하세요.':'등록된 명소를 이름으로 검색할 수 있습니다.';
- return `<section class="near-shell near31-shell" aria-label="내주변 지도"><div class="near-top near31-top"><div class="near-titleline near31-title"><strong class="near32-brand"><span class="near32-logo" aria-label="ViennaNow">V</span><span>${state.contentLang==='en'?'Nearby':'내주변'}</span></strong><div class="near31-locations"><button data-act="use-gps" title="${en?'Follow my current location':'현재 위치 따라가기'}" aria-pressed="${vnGpsFollowing}" class="${vnGpsFollowing?'active':''}">${state.contentLang==='en'?'◎ My location':'◎ 내 위치'}</button><button data-act="reset-anchor" title="슈테판 대성당 중심으로 이동" class="${!vnGpsEnabled?'active':''}">${state.contentLang==='en'?'⌂ St Stephen':'⌂ 슈테판'}</button></div></div><nav class="near-filter-row near31-tabs vn52-five vn61-mainnav" aria-label="지도 표시 내용">${menus}</nav>${vn61SubCategories(section)}${search}</div><div class="near-mapframe near31-mapframe">${tools}<div id="map" role="application" aria-label="비엔나 지도"><div class="mapfallback">지도를 불러오는 중입니다</div></div></div><div class="near-bottom"><div class="near-summary"><b>${h(resultTitle)}</b></div>${section==='wc'?'<p class="near31-note">'+h(note)+'</p>':''}${rows?`<details class="near-more vn59-more"><summary>${state.contentLang==='en'?'Expand list':'목록 펼치기'} ▾</summary>${rows}</details>`:''}</div></section>`;
+ return `<section class="near-shell near31-shell" aria-label="내주변 지도"><div class="near-top near31-top"><div class="near-titleline near31-title"><strong class="near32-brand"><span class="near32-logo" aria-label="ViennaNow">V</span><span>${state.contentLang==='en'?'Nearby':'내주변'}</span></strong><div class="near31-locations"><button data-act="use-gps" title="${en?'Follow my current location':'현재 위치 따라가기'}" aria-pressed="${vnGpsFollowing}" class="${vnGpsFollowing?'active':''}">${state.contentLang==='en'?'◎ My location':'◎ 내 위치'}<small id="vn-gps-accuracy" style="display:block;font-size:10px;font-weight:500;line-height:1.2" aria-live="off"></small></button><button data-act="reset-anchor" title="슈테판 대성당 중심으로 이동" class="${!vnGpsEnabled?'active':''}">${state.contentLang==='en'?'⌂ St Stephen':'⌂ 슈테판'}</button></div></div><nav class="near-filter-row near31-tabs vn52-five vn61-mainnav" aria-label="지도 표시 내용">${menus}</nav>${vn61SubCategories(section)}${search}</div><div class="near-mapframe near31-mapframe">${tools}<div id="map" role="application" aria-label="비엔나 지도"><div class="mapfallback">지도를 불러오는 중입니다</div></div></div><div class="near-bottom"><div class="near-summary"><b>${h(resultTitle)}</b></div>${section==='wc'?'<p class="near31-note">'+h(note)+'</p>':''}${rows?`<details class="near-more vn59-more"><summary>${state.contentLang==='en'?'Expand list':'목록 펼치기'} ▾</summary>${rows}</details>`:''}</div></section>`;
 }
 function distKm21(lat1,lon1,lat2,lon2){const r=Math.PI/180,dlat=(lat2-lat1)*r,dlon=(lon2-lon1)*r;return 6371*2*Math.asin(Math.sqrt(Math.sin(dlat/2)**2+Math.cos(lat1*r)*Math.cos(lat2*r)*Math.sin(dlon/2)**2))}
 function vn62EmergencyGuide(){
@@ -2417,7 +2417,7 @@ function vnGpsOverlay(){
   return;
  }
  const point=[a.lat,a.lon];
- if(!vnGpsDot)vnGpsDot=L.circleMarker(point,{radius:8,weight:3,color:'#fff',fillColor:'#1684ed',fillOpacity:1,interactive:false,pane:'markerPane'}).addTo(map);
+ if(!vnGpsDot){vnGpsDot=L.circleMarker(point,{radius:8,weight:3,color:'#fff',fillColor:'#1684ed',fillOpacity:1,interactive:true,pane:'markerPane',bubblingMouseEvents:false}).addTo(map);vnGpsDot.on('click',()=>useGps());vnGpsDot.bindTooltip(state.contentLang==='en'?'Tap to follow your location':'눌러서 내 위치 따라가기',{direction:'top'});}
  else vnGpsDot.setLatLng(point);
  if(a.accuracy>0&&a.accuracy<2000){
   if(!vnGpsAccuracy)vnGpsAccuracy=L.circle(point,{radius:a.accuracy,color:'#1684ed',weight:1,opacity:.45,fillOpacity:.10,interactive:false}).addTo(map);
@@ -2429,6 +2429,8 @@ function vnSyncLocationButtons(){
  gps?.classList.toggle('active',vnGpsFollowing);
  gps?.setAttribute('aria-pressed',String(vnGpsFollowing));
  gps?.setAttribute('aria-busy',String(vnGpsWaiting));
+ const accuracy=document.getElementById('vn-gps-accuracy');
+ if(accuracy)accuracy.textContent=vnGpsWaiting?(state.contentLang==='en'?'Locating…':'위치 확인 중…'):vnGpsEnabled&&vnMapLocation&&Number.isFinite(vnMapLocation.accuracy)?`±${Math.round(vnMapLocation.accuracy)}m`:'';
  document.querySelector('.near31-locations [data-act="reset-anchor"]')?.classList.toggle('active',!vnGpsEnabled);
 }
 function vnBrowseMap(){
@@ -2437,7 +2439,12 @@ function vnBrowseMap(){
  vnSyncLocationButtons();
 }
 function vnGpsFocus(loc){
- if(map&&state.tab==='map')map.panTo([loc.lat,loc.lon],{animate:false});
+ if(!map||state.tab!=='map')return;
+ const point=L.latLng(loc.lat,loc.lon);
+ // Ignore camera motions smaller than a few pixels to avoid jitter and repeated tile redraws.
+ const distance=map.latLngToContainerPoint(point).distanceTo(map.getSize().divideBy(2));
+ if(distance<9)return;
+ map.panTo(point,{animate:distance<map.getSize().x*0.9,duration:0.28,easeLinearity:0.5});
 }
 function initMap(){
  if(state.tab!=='map')return;
@@ -2454,7 +2461,8 @@ function initMap(){
    vnAddBasemap(map);
    layerGroup=L.layerGroup().addTo(map);
    vnSearchLayer=L.layerGroup().addTo(map);
-   map.on('dragstart zoomstart boxzoomstart',vnBrowseMap);
+   // Pinch/wheel zoom keeps following the GPS; deliberate dragging pauses camera following.
+   map.on('dragstart boxzoomstart',vnBrowseMap);
    target.addEventListener('keydown',e=>{if(e.key.startsWith('Arrow'))vnBrowseMap();});
   }
   const planId=section==='plan'?nearSelectedPlan31()?.id:null;
@@ -2570,6 +2578,7 @@ function vnResetGps(){
  vnGpsEnabled=false;
  vnGpsFollowing=false;
  vnMapLocation=null;
+ vnGpsLastTime=0;
  vnGpsError=false;
  vnGpsOverlay();
  vnSyncLocationButtons();
@@ -2579,16 +2588,31 @@ function vnStartGps(){
  const watch={id:null};
  vnGpsWatch=watch;
  vnGpsWaiting=true;
- watch.id=navigator.geolocation.watchPosition(({coords})=>{
+ watch.id=navigator.geolocation.watchPosition(({coords,timestamp})=>{
   if(vnGpsWatch!==watch||state.tab!=='map'||document.hidden)return;
   if(!Number.isFinite(coords.latitude)||!Number.isFinite(coords.longitude))return;
+  const time=Number(timestamp)||Date.now();
+  const accuracy=Number.isFinite(coords.accuracy)&&coords.accuracy>0?coords.accuracy:1000;
+  // Stale/coarse readings must not pull the camera backwards over a recent precise fix.
+  if(Date.now()-time>20000||time<vnGpsLastTime)return;
+  const previous=vnMapLocation;
+  const gap=previous?distKm21(previous.lat,previous.lon,coords.latitude,coords.longitude)*1000:Infinity;
+  const elapsed=previous?Math.max(0,(time-vnGpsLastTime)/1000):Infinity;
+  const improved=previous&&accuracy<previous.accuracy*0.7;
+  if(previous&&accuracy>previous.accuracy*2&&gap<accuracy&&!improved)return;
+  // Near-stationary GPS noise: keep the more stable position, but accept improved fixes.
+  if(previous&&gap<Math.min(12,Math.max(3,accuracy*0.18))&&!improved&&elapsed<15){
+   vnGpsWaiting=false;vnGpsError=false;vnSyncLocationButtons();return;
+  }
+  // An implausibly fast jump with very low accuracy is likely a network-location spike.
+  if(previous&&elapsed<5&&gap>250&&accuracy>100)return;
+  vnGpsLastTime=time;
   const firstFix=vnGpsWaiting;
   vnGpsWaiting=false;
   vnGpsError=false;
-  const previous=vnMapLocation;
-  vnMapLocation={lat:coords.latitude,lon:coords.longitude,accuracy:coords.accuracy,label:'내 위치'};
+  vnMapLocation={lat:coords.latitude,lon:coords.longitude,accuracy,label:'내 위치',timestamp:time};
   vnGpsOverlay();
-  if(vnGpsFollowing&&(firstFix||!previous||previous.lat!==vnMapLocation.lat||previous.lon!==vnMapLocation.lon))vnGpsFocus(vnMapLocation);
+  if(vnGpsFollowing&&(firstFix||!previous||gap>=3))vnGpsFocus(vnMapLocation);
   vnSyncLocationButtons();
  },error=>{
   if(vnGpsWatch!==watch)return;
@@ -2602,7 +2626,7 @@ function vnStartGps(){
    toast(en?'Location is temporarily unavailable.':'현재 위치 신호를 기다리는 중입니다.');
   }
   vnSyncLocationButtons();
- },{enableHighAccuracy:true,timeout:15000,maximumAge:0});
+ },{enableHighAccuracy:true,timeout:10000,maximumAge:0});
 }
 function useGps(){
  if(!navigator.geolocation){toast(state.contentLang==='en'?'Location is unavailable.':'현재 위치 기능을 지원하지 않습니다.');return;}
