@@ -31,6 +31,17 @@ for(const width of widths){
     horizontal};
  });
  diag.width=width;diag.errors=errors;all.push(diag);
+ // Force-load the complete licensed gallery to detect unavailable image URLs,
+ // rather than mistaking off-screen lazy-loaded images for failures.
+ if(width===390){
+  await page.evaluate(()=>document.querySelectorAll('img').forEach(img=>{img.loading='eager';img.decoding='async'}));
+  await page.waitForTimeout(8500);
+  const photoAudit=await page.evaluate(()=>Array.from(document.querySelectorAll('.wg-gallery-card')).map((card,i)=>{
+   const img=card.querySelector('img');
+   return {i,caption:card.querySelector('figcaption')?.innerText,url:img?.getAttribute('src'),loaded:!!img?.naturalWidth,complete:!!img?.complete};
+  }));
+  console.log('VIENNA_PHOTO_AUDIT='+JSON.stringify(photoAudit));
+ }
  await fs.mkdir('artifacts/christmas-guide-visual',{recursive:true});
  // Use screenshots as downloadable proof and log JPEG bytes in short chunks so the reviewer can inspect pixels.
  const shot=async(label,selector)=>{
