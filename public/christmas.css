@@ -18,3 +18,40 @@
 @media(min-width:700px){.xmas-list{grid-template-columns:repeat(3,minmax(0,1fr))}.xmas-tile-image{height:164px}.xmas-intro{padding:27px 24px}.xmas-controls,.xmas-results{padding-left:24px;padding-right:24px}.xmas-footnote{margin-left:24px;margin-right:24px}}
 @media(max-width:380px){.xmas-header-brand small{display:none}.xmas-date-label{width:138px}.xmas-list{gap:7px}.xmas-tile-image{height:116px}.xmas-tile-copy{padding:9px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation-duration:0s!important}}
+
+/* Christmas map local Leaflet layout fallback: tiles remain correctly positioned
+   even when the external Leaflet CSS CDN is unavailable. */
+.leaflet-container{position:relative;overflow:hidden;outline:0;touch-action:pan-x pan-y}
+.leaflet-pane,.leaflet-tile,.leaflet-marker-icon,.leaflet-marker-shadow,
+.leaflet-tile-container,.leaflet-pane>svg,.leaflet-pane>canvas,.leaflet-zoom-box,
+.leaflet-image-layer,.leaflet-layer{position:absolute;left:0;top:0}
+.leaflet-map-pane{position:absolute;left:0;top:0}
+.leaflet-tile{visibility:hidden;max-width:none!important;max-height:none!important;
+ width:256px;height:256px;user-select:none;-webkit-user-select:none}
+.leaflet-tile-loaded{visibility:inherit}
+.leaflet-marker-icon,.leaflet-marker-shadow{display:block}
+.leaflet-container.leaflet-touch-drag{touch-action:none;touch-action:pinch-zoom}
+.leaflet-container img{max-width:none!important;max-height:none!important}
+.leaflet-tile-pane{z-index:200;pointer-events:none}
+.leaflet-overlay-pane{z-index:400;pointer-events:none}
+.leaflet-shadow-pane{z-index:500;pointer-events:none}
+.leaflet-marker-pane{z-index:600;pointer-events:auto}
+.leaflet-tooltip-pane{z-index:650;pointer-events:none}
+.leaflet-popup-pane{z-index:700;pointer-events:auto}
+.leaflet-control{position:relative;z-index:800;pointer-events:auto}
+.leaflet-top,.leaflet-bottom{position:absolute;z-index:1000;pointer-events:none}
+.leaflet-top{top:0}.leaflet-right{right:0}
+.leaflet-bottom{bottom:0}.leaflet-left{left:0}
+.leaflet-control-zoom{border:2px solid rgba(0,0,0,.16);border-radius:5px;overflow:hidden;background:#fff}
+.leaflet-control-zoom a{background:#fff;color:#17394b;display:block;width:32px;height:32px;text-align:center;text-decoration:none;font:23px/30px Arial,sans-serif;border-bottom:1px solid #ddd}
+.leaflet-control-attribution{background:#ffffffdf!important;color:#555;padding:2px 5px;font-size:9px;line-height:1.35}
+.leaflet-popup{position:absolute;text-align:center;margin-bottom:20px}
+.leaflet-popup-content-wrapper{background:white;border-radius:12px;padding:10px;box-shadow:0 3px 14px #0003}
+.leaflet-popup-content{min-width:130px;line-height:1.6;margin:4px}
+.leaflet-popup-tip-container{position:absolute;left:50%;margin-left:-12px;width:24px;height:12px;overflow:hidden}
+.leaflet-popup-tip{width:15px;height:15px;background:white;transform:rotate(45deg);margin:-8px auto 0;box-shadow:0 3px 8px #0002}
+.leaflet-popup-close-button{position:absolute;right:4px;top:2px;z-index:1;background:#fff;border-radius:50%;text-decoration:none}
+.leaflet-container .xmas-pin{cursor:pointer}
+.xmas-map-status{position:absolute;z-index:450;left:12px;bottom:40px;right:12px;
+ background:#fff8e6eF;border:1px solid #e8c999;padding:10px 12px;
+ border-radius:10px;color:#865634;font-size:11px;box-shadow:0 2px 10px #0002}
