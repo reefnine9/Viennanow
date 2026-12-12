@@ -201,6 +201,7 @@ function updateText(){
  $('xmas-back-home').textContent=ui.lang==='en'?'‹ ViennaNow home':'‹ ViennaNow 홈으로';
  $('xmas-privacy').textContent=ui.lang==='en'?'Privacy policy':'개인정보처리방침';
  $('xmas-language').textContent=ui.lang==='en'?'한국어':'EN';
+ const guide=$('xmas-guide');if(guide)guide.textContent=ui.lang==='en'?'★ Top 12 guide':'★ 추천 TOP 12';
 }
 function detail(m){
  ui.selected=m.id;displayOnMap();
@@ -291,6 +292,9 @@ async function initialize(){
   initMap();update();
   // The initial map opens on walkable inner-city markets; 'Show all' includes the outer districts.
   requestAnimationFrame(()=>map?.invalidateSize());
+  const requested=new URLSearchParams(location.search).get('market');
+  const focus=markets.find(m=>m.id===requested);
+  if(focus)detail(focus);
  }catch(e){$('xmas-map-wrap').hidden=true;$('xmas-list').hidden=false;$('xmas-list').innerHTML='<div class="xmas-error">'+esc(w('error'))+'</div>';$('xmas-notice').textContent=w('error');}
 }
 initialize();
