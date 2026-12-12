@@ -148,6 +148,8 @@ async function ensureChristmasLeaflet(){
   const end=ok=>{if(finished)return;finished=true;clearTimeout(timer);resolve(ok)};
   const timer=setTimeout(()=>end(!!window.L),6500);
   script.src='https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js';
+  script.integrity='sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=';
+  script.crossOrigin='anonymous';
   script.async=true;
   script.onload=()=>end(!!window.L);
   script.onerror=()=>end(false);
