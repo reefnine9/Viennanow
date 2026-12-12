@@ -103,7 +103,9 @@ function textUpdates(){
  'wg-photo-tease':tr.mosaic,'wg-rank-title':tr.rankTitle,'wg-map-inline':tr.mapInline,
  'wg-ranking-method':site.guide.rankingMethod[site.lang],'wg-gallery-title':tr.galleryTitle,
  'wg-gallery-desc':tr.galleryDesc,'wg-tips-title':tr.tipsTitle,'wg-cta-title':tr.ctaTitle,
- 'wg-cta-text':tr.ctaText,'wg-map-bottom':tr.mapBottom,'wg-footer-home':tr.footerHome,
+ 'wg-cta-text':tr.ctaText,'wg-map-bottom':tr.mapBottom,'wg-sources-title':site.lang==='en'?'Official information sources':'운영정보 공식 출처',
+ 'wg-sources-note':site.lang==='en'?'Dates, opening hours and activities may change. Check with the organizer before visiting. Rankings are ViennaNow editorial opinions.':'운영기간·영업시간·행사 내용은 변경될 수 있으므로 방문 전 운영처에서 확인해 주세요. 추천 순위는 ViennaNow의 편집 의견입니다.',
+ 'wg-footer-home':tr.footerHome,
  'wg-footer-map':tr.footerMap,'wg-footer-photos':tr.footerPhotos
  };
  for(const [id,value] of Object.entries(updates))$(id).textContent=value;
