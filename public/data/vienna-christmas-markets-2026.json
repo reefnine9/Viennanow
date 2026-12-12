@@ -9,10 +9,10 @@
     "officialStalls": 814,
     "additionalEventCount": 7,
     "listingIsNotRealtime": true,
-    "coordinates": "No guessed geocodes; exact site/entrance coordinates pending official geospatial verification.",
+    "coordinates": "17 representative area centers grounded in a 2026-11-29 city-OGD/OSM derived dataset; NOT exact entrances. Five additional events remain without verified coordinates.",
     "schedules": "Dates and hours from city authority unless alternate source explicitly noted; conflicting hours must be resolved before automatic open-now filtering.",
     "holidays": "Weekly schedules do not automatically account for public holidays. Requires verified holiday overrides.",
-    "photos": "No photos included until commercial reuse rights are checked."
+    "photos": "Reuse only corresponding Wikimedia-licensed venue/landmark photos already credited in /photo_manifest.json; clearly label as venue context, not 2026 market photographs."
   },
   "primarySources": [
     {
@@ -36,9 +36,13 @@
       "address": "Rathausplatz, 1010 Wien, Austria",
       "district": 10,
       "location": {
-        "lat": null,
-        "lon": null,
-        "verification": "pending_exact_entrance_geocoding"
+        "lat": 48.2107,
+        "lon": 16.3578,
+        "verification": "approximate_market_area_center",
+        "precision": "market square or campus area; not verified entrance",
+        "sourceUrl": "https://viennalivingmap.com/data/christkindlmaerkte.json",
+        "sourceKind": "Vienna City OGD ADVENTMARKTOGD where available, otherwise OSM as credited by map dataset",
+        "checkedOn": "2026-12-12"
       },
       "schedule": {
         "season": "2026-2027",
@@ -80,7 +84,13 @@
           "note": "Organizer URL recorded; city schedule remains primary until cross-checked"
         }
       ],
-      "status": "official_schedule_recorded"
+      "status": "official_schedule_recorded",
+      "description": {
+        "ko": "시청 앞에서 펼쳐지는 비엔나의 대표 크리스마스 마켓. 화려한 야경과 넓은 규모로 첫 방문에 좋습니다.",
+        "en": "The city’s flagship market in front of City Hall, especially atmospheric after dark."
+      },
+      "photoPlaceId": "A10",
+      "photoIsVenueContext": true
     },
     {
       "id": "freyung",
@@ -93,9 +103,13 @@
       "address": "Freyung, 1010 Wien, Austria",
       "district": 10,
       "location": {
-        "lat": null,
-        "lon": null,
-        "verification": "pending_exact_entrance_geocoding"
+        "lat": 48.2122,
+        "lon": 16.3658,
+        "verification": "approximate_market_area_center",
+        "precision": "market square or campus area; not verified entrance",
+        "sourceUrl": "https://viennalivingmap.com/data/christkindlmaerkte.json",
+        "sourceKind": "Vienna City OGD ADVENTMARKTOGD where available, otherwise OSM as credited by map dataset",
+        "checkedOn": "2026-12-12"
       },
       "schedule": {
         "season": "2026-2027",
@@ -132,7 +146,11 @@
           "note": "Organizer URL recorded; city schedule remains primary until cross-checked"
         }
       ],
-      "status": "official_schedule_recorded"
+      "status": "official_schedule_recorded",
+      "description": {
+        "ko": "역사적인 광장에서 전통 수공예품과 선물을 둘러보는 아담한 마켓입니다.",
+        "en": "A traditional market on a historic square, known for crafts and gifts."
+      }
     },
     {
       "id": "maria-theresien",
@@ -145,9 +163,13 @@
       "address": "Maria-Theresien-Platz, 1010 Wien, Austria",
       "district": 10,
       "location": {
-        "lat": null,
-        "lon": null,
-        "verification": "pending_exact_entrance_geocoding"
+        "lat": 48.204,
+        "lon": 16.3614,
+        "verification": "approximate_market_area_center",
+        "precision": "market square or campus area; not verified entrance",
+        "sourceUrl": "https://viennalivingmap.com/data/christkindlmaerkte.json",
+        "sourceKind": "Vienna City OGD ADVENTMARKTOGD where available, otherwise OSM as credited by map dataset",
+        "checkedOn": "2026-12-12"
       },
       "schedule": {
         "season": "2026-2027",
@@ -220,7 +242,13 @@
           "note": "Organizer URL recorded; city schedule remains primary until cross-checked"
         }
       ],
-      "status": "official_schedule_recorded"
+      "status": "official_schedule_recorded",
+      "description": {
+        "ko": "미술사박물관과 자연사박물관 사이의 광장에 자리해 박물관 관람과 함께하기 좋습니다.",
+        "en": "A festive square between Vienna’s major museums."
+      },
+      "photoPlaceId": "C06",
+      "photoIsVenueContext": true
     },
     {
       "id": "am-hof",
@@ -233,9 +261,13 @@
       "address": "Am Hof, 1010 Wien, Austria",
       "district": 10,
       "location": {
-        "lat": null,
-        "lon": null,
-        "verification": "pending_exact_entrance_geocoding"
+        "lat": 48.211,
+        "lon": 16.3669,
+        "verification": "approximate_market_area_center",
+        "precision": "market square or campus area; not verified entrance",
+        "sourceUrl": "https://viennalivingmap.com/data/christkindlmaerkte.json",
+        "sourceKind": "Vienna City OGD ADVENTMARKTOGD where available, otherwise OSM as credited by map dataset",
+        "checkedOn": "2026-12-12"
       },
       "schedule": {
         "season": "2026-2027",
@@ -296,7 +328,11 @@
         }
       ],
       "status": "official_schedule_recorded",
-      "scheduleNote": "City lists 22:00 closing; tourism describes market sales through 21:00 and gastronomy until 22:00. Public holiday override needs verification."
+      "scheduleNote": "City lists 22:00 closing; tourism describes market sales through 21:00 and gastronomy until 22:00. Public holiday override needs verification.",
+      "description": {
+        "ko": "구시가지의 오래된 광장에서 공예품과 디자인 소품을 살펴볼 수 있습니다.",
+        "en": "Crafts and design in one of the old town’s historic squares."
+      }
     },
     {
       "id": "stephansplatz",
@@ -309,9 +345,13 @@
       "address": "Stephansplatz, 1010 Wien, Austria",
       "district": 10,
       "location": {
-        "lat": null,
-        "lon": null,
-        "verification": "pending_exact_entrance_geocoding"
+        "lat": 48.2085,
+        "lon": 16.373,
+        "verification": "approximate_market_area_center",
+        "precision": "market square or campus area; not verified entrance",
+        "sourceUrl": "https://viennalivingmap.com/data/christkindlmaerkte.json",
+        "sourceKind": "Vienna City OGD ADVENTMARKTOGD where available, otherwise OSM as credited by map dataset",
+        "checkedOn": "2026-12-12"
       },
       "schedule": {
         "season": "2026-2027",
@@ -366,7 +406,13 @@
         }
       ],
       "verification": "organizer_confirmation_required",
-      "scheduleNote": "City closes 24 Dec; Vienna Tourism lists through 26 Dec. Never label Dec 25/26 definitively closed/open before organizer confirmation."
+      "scheduleNote": "City closes 24 Dec; Vienna Tourism lists through 26 Dec. Never label Dec 25/26 definitively closed/open before organizer confirmation.",
+      "description": {
+        "ko": "슈테판 대성당 바로 옆에 있어 도심 산책과 함께 들르기 편합니다.",
+        "en": "A compact market beside St Stephen’s Cathedral."
+      },
+      "photoPlaceId": "A01",
+      "photoIsVenueContext": true
     },
     {
       "id": "belvedere",
@@ -379,9 +425,13 @@
       "address": "Oberes Belvedere, Prinz-Eugen-Straße 27, 1030 Wien, Austria",
       "district": 10,
       "location": {
-        "lat": null,
-        "lon": null,
-        "verification": "pending_exact_entrance_geocoding"
+        "lat": 48.1918,
+        "lon": 16.3804,
+        "verification": "approximate_market_area_center",
+        "precision": "market square or campus area; not verified entrance",
+        "sourceUrl": "https://viennalivingmap.com/data/christkindlmaerkte.json",
+        "sourceKind": "Vienna City OGD ADVENTMARKTOGD where available, otherwise OSM as credited by map dataset",
+        "checkedOn": "2026-12-12"
       },
       "schedule": {
         "season": "2026-2027",
@@ -455,7 +505,13 @@
           "source": "https://www.wien.info/de/aktuell/weihnachten/weihnachtsmaerkte-365008"
         }
       ],
-      "verification": "organizer_confirmation_required"
+      "verification": "organizer_confirmation_required",
+      "description": {
+        "ko": "상벨베데레 궁전을 배경으로 조명이 켜지는 저녁 방문이 특히 매력적입니다.",
+        "en": "An elegant market with the Upper Belvedere Palace as its backdrop."
+      },
+      "photoPlaceId": "A04",
+      "photoIsVenueContext": true
     },
     {
       "id": "schwarzenberg",
@@ -468,9 +524,13 @@
       "address": "Schwarzenbergplatz, 1030 Wien, Austria",
       "district": 10,
       "location": {
-        "lat": null,
-        "lon": null,
-        "verification": "pending_exact_entrance_geocoding"
+        "lat": 48.2005,
+        "lon": 16.3749,
+        "verification": "approximate_market_area_center",
+        "precision": "market square or campus area; not verified entrance",
+        "sourceUrl": "https://viennalivingmap.com/data/christkindlmaerkte.json",
+        "sourceKind": "Vienna City OGD ADVENTMARKTOGD where available, otherwise OSM as credited by map dataset",
+        "checkedOn": "2026-12-12"
       },
       "schedule": {
         "season": "2026-2027",
@@ -545,7 +605,11 @@
         }
       ],
       "status": "official_schedule_recorded",
-      "scheduleNote": "Check whether selected Schwarzenbergplatz pin belongs to market area near Hochstrahlbrunnen."
+      "scheduleNote": "Check whether selected Schwarzenbergplatz pin belongs to market area near Hochstrahlbrunnen.",
+      "description": {
+        "ko": "링 거리 가까운 넓은 광장에 있어 카를스플라츠 마켓과 함께 돌아보기 좋습니다.",
+        "en": "A winter market near the Ring and Karlsplatz."
+      }
     },
     {
       "id": "karlsplatz",
@@ -558,9 +622,13 @@
       "address": "Resselpark, Karlsplatz, 1040 Wien, Austria",
       "district": 10,
       "location": {
-        "lat": null,
-        "lon": null,
-        "verification": "pending_exact_entrance_geocoding"
+        "lat": 48.1986,
+        "lon": 16.369,
+        "verification": "approximate_market_area_center",
+        "precision": "market square or campus area; not verified entrance",
+        "sourceUrl": "https://viennalivingmap.com/data/christkindlmaerkte.json",
+        "sourceKind": "Vienna City OGD ADVENTMARKTOGD where available, otherwise OSM as credited by map dataset",
+        "checkedOn": "2026-12-12"
       },
       "schedule": {
         "season": "2026-2027",
@@ -605,7 +673,13 @@
           "source": "https://www.wien.info/de/aktuell/weihnachten/weihnachtsmaerkte-365008"
         }
       ],
-      "verification": "organizer_confirmation_required"
+      "verification": "organizer_confirmation_required",
+      "description": {
+        "ko": "카를 성당 앞에 열리는 수공예 중심 마켓으로 가족 방문에도 인기가 있습니다.",
+        "en": "Arts and crafts in front of the Karlskirche."
+      },
+      "photoPlaceId": "A09",
+      "photoIsVenueContext": true
     },
     {
       "id": "spittelberg",
@@ -618,9 +692,13 @@
       "address": "Spittelberggasse, Stiftgasse, Schrankgasse, Gutenberggasse, 1070 Wien, Austria",
       "district": 10,
       "location": {
-        "lat": null,
-        "lon": null,
-        "verification": "pending_exact_entrance_geocoding"
+        "lat": 48.2036,
+        "lon": 16.3553,
+        "verification": "approximate_market_area_center",
+        "precision": "market square or campus area; not verified entrance",
+        "sourceUrl": "https://viennalivingmap.com/data/christkindlmaerkte.json",
+        "sourceKind": "Vienna City OGD ADVENTMARKTOGD where available, otherwise OSM as credited by map dataset",
+        "checkedOn": "2026-12-12"
       },
       "schedule": {
         "season": "2026-2027",
@@ -681,7 +759,13 @@
         }
       ],
       "status": "official_schedule_recorded",
-      "locationNote": "Multi-street venue: choose one organizer-confirmed central meeting point before map pins."
+      "locationNote": "Multi-street venue: choose one organizer-confirmed central meeting point before map pins.",
+      "description": {
+        "ko": "좁은 비더마이어 골목을 따라 마켓이 이어져 독특한 분위기를 즐길 수 있습니다.",
+        "en": "A cozy collection of stalls in narrow historic lanes."
+      },
+      "photoPlaceId": "C09",
+      "photoIsVenueContext": true
     },
     {
       "id": "akh-campus",
@@ -694,9 +778,13 @@
       "address": "Alserstraße/Spitalgasse, Hof 1, Altes AKH, 1090 Wien, Austria",
       "district": 10,
       "location": {
-        "lat": null,
-        "lon": null,
-        "verification": "pending_exact_entrance_geocoding"
+        "lat": 48.216,
+        "lon": 16.3515,
+        "verification": "approximate_market_area_center",
+        "precision": "market square or campus area; not verified entrance",
+        "sourceUrl": "https://viennalivingmap.com/data/christkindlmaerkte.json",
+        "sourceKind": "Vienna City OGD ADVENTMARKTOGD where available, otherwise OSM as credited by map dataset",
+        "checkedOn": "2026-12-12"
       },
       "schedule": {
         "season": "2026-2027",
@@ -762,7 +850,11 @@
         }
       ],
       "status": "official_schedule_recorded",
-      "scheduleNote": "Dec 23 shortened per Vienna Tourism."
+      "scheduleNote": "Dec 23 shortened per Vienna Tourism.",
+      "description": {
+        "ko": "옛 종합병원 건물의 대학 캠퍼스 안뜰에서 열리는 마켓입니다.",
+        "en": "A seasonal village in the courtyards of the former general hospital."
+      }
     },
     {
       "id": "favoriten",
@@ -775,9 +867,13 @@
       "address": "Favoritenstraße pedestrian zone, 1100 Wien, Austria",
       "district": 11,
       "location": {
-        "lat": null,
-        "lon": null,
-        "verification": "pending_exact_entrance_geocoding"
+        "lat": 48.17726,
+        "lon": 16.37699,
+        "verification": "approximate_market_area_center",
+        "precision": "market square or campus area; not verified entrance",
+        "sourceUrl": "https://viennalivingmap.com/data/christkindlmaerkte.json",
+        "sourceKind": "Vienna City OGD ADVENTMARKTOGD where available, otherwise OSM as credited by map dataset",
+        "checkedOn": "2026-12-12"
       },
       "schedule": {
         "season": "2026-2027",
@@ -818,7 +914,11 @@
         }
       ],
       "status": "official_schedule_recorded",
-      "locationNote": "Pedestrian zone is long; exact market footprint needs validation."
+      "locationNote": "Pedestrian zone is long; exact market footprint needs validation.",
+      "description": {
+        "ko": "파보리텐 보행자 거리의 지역 주민형 소규모 마켓입니다.",
+        "en": "A neighborhood Advent market on the Favoriten pedestrian street."
+      }
     },
     {
       "id": "meidling",
@@ -831,9 +931,13 @@
       "address": "Meidlinger Platzl, 1120 Wien, Austria",
       "district": 11,
       "location": {
-        "lat": null,
-        "lon": null,
-        "verification": "pending_exact_entrance_geocoding"
+        "lat": 48.18136,
+        "lon": 16.32971,
+        "verification": "approximate_market_area_center",
+        "precision": "market square or campus area; not verified entrance",
+        "sourceUrl": "https://viennalivingmap.com/data/christkindlmaerkte.json",
+        "sourceKind": "Vienna City OGD ADVENTMARKTOGD where available, otherwise OSM as credited by map dataset",
+        "checkedOn": "2026-12-12"
       },
       "schedule": {
         "season": "2026-2027",
@@ -862,7 +966,11 @@
           "checkedOn": "2026-12-12"
         }
       ],
-      "status": "official_schedule_recorded"
+      "status": "official_schedule_recorded",
+      "description": {
+        "ko": "마이들링의 쇼핑 거리 인근에 있는 동네 마켓입니다.",
+        "en": "A small local market by Meidling’s shopping streets."
+      }
     },
     {
       "id": "schoenbrunn",
@@ -875,9 +983,13 @@
       "address": "Schloss Schönbrunn, Ehrenhof, 1130 Wien, Austria",
       "district": 11,
       "location": {
-        "lat": null,
-        "lon": null,
-        "verification": "pending_exact_entrance_geocoding"
+        "lat": 48.1845,
+        "lon": 16.3119,
+        "verification": "approximate_market_area_center",
+        "precision": "market square or campus area; not verified entrance",
+        "sourceUrl": "https://viennalivingmap.com/data/christkindlmaerkte.json",
+        "sourceKind": "Vienna City OGD ADVENTMARKTOGD where available, otherwise OSM as credited by map dataset",
+        "checkedOn": "2026-12-12"
       },
       "schedule": {
         "season": "2026-2027",
@@ -935,7 +1047,13 @@
         }
       ],
       "scheduleNote": "Organizer/tourism extension to Jan 6; 25 Dec–6 Jan hours 10:00–19:00 per Tourism.",
-      "verification": "extended_period_confirmed"
+      "verification": "extended_period_confirmed",
+      "description": {
+        "ko": "쇤브룬 궁전을 배경으로 크리스마스 분위기와 가족 체험을 함께 즐기기 좋습니다.",
+        "en": "Festive stalls and family activities in the palace forecourt."
+      },
+      "photoPlaceId": "A03",
+      "photoIsVenueContext": true
     },
     {
       "id": "tuerkenschanzpark",
@@ -948,9 +1066,13 @@
       "address": "Türkenschanzpark, 1180 Wien, Austria",
       "district": 11,
       "location": {
-        "lat": null,
-        "lon": null,
-        "verification": "pending_exact_entrance_geocoding"
+        "lat": 48.236,
+        "lon": 16.334,
+        "verification": "approximate_market_area_center",
+        "precision": "market square or campus area; not verified entrance",
+        "sourceUrl": "https://viennalivingmap.com/data/christkindlmaerkte.json",
+        "sourceKind": "Vienna City OGD ADVENTMARKTOGD where available, otherwise OSM as credited by map dataset",
+        "checkedOn": "2026-12-12"
       },
       "schedule": {
         "season": "2026-2027",
@@ -1018,7 +1140,11 @@
           "source": "https://www.wien.info/de/aktuell/weihnachten/weihnachtsmaerkte-365008"
         }
       ],
-      "verification": "organizer_confirmation_required"
+      "verification": "organizer_confirmation_required",
+      "description": {
+        "ko": "공원 안에 자리해 번화한 도심과는 다른 차분한 분위기를 느낄 수 있습니다.",
+        "en": "A relaxed, park-side alternative to the busy central markets."
+      }
     },
     {
       "id": "franz-jonas",
@@ -1031,9 +1157,13 @@
       "address": "Franz-Jonas-Platz, 1210 Wien, Austria",
       "district": 12,
       "location": {
-        "lat": null,
-        "lon": null,
-        "verification": "pending_exact_entrance_geocoding"
+        "lat": 48.25695,
+        "lon": 16.39954,
+        "verification": "approximate_market_area_center",
+        "precision": "market square or campus area; not verified entrance",
+        "sourceUrl": "https://viennalivingmap.com/data/christkindlmaerkte.json",
+        "sourceKind": "Vienna City OGD ADVENTMARKTOGD where available, otherwise OSM as credited by map dataset",
+        "checkedOn": "2026-12-12"
       },
       "schedule": {
         "season": "2026-2027",
@@ -1062,7 +1192,11 @@
           "checkedOn": "2026-12-12"
         }
       ],
-      "status": "official_schedule_recorded"
+      "status": "official_schedule_recorded",
+      "description": {
+        "ko": "플로리츠도르프역 앞 지역형 마켓으로 대중교통 접근이 편리합니다.",
+        "en": "A local market next to the Floridsdorf transport hub."
+      }
     },
     {
       "id": "riesenrad",
@@ -1075,9 +1209,13 @@
       "address": "Riesenradplatz, 1020 Wien, Austria",
       "district": 10,
       "location": {
-        "lat": null,
-        "lon": null,
-        "verification": "pending_exact_entrance_geocoding"
+        "lat": 48.2165,
+        "lon": 16.3958,
+        "verification": "approximate_market_area_center",
+        "precision": "market square or campus area; not verified entrance",
+        "sourceUrl": "https://viennalivingmap.com/data/christkindlmaerkte.json",
+        "sourceKind": "Vienna City OGD ADVENTMARKTOGD where available, otherwise OSM as credited by map dataset",
+        "checkedOn": "2026-12-12"
       },
       "schedule": {
         "season": "2026-2027",
@@ -1140,7 +1278,13 @@
         }
       ],
       "status": "additional_event_dates_recorded",
-      "notes": "Christmas Eve 11:00–17:00; New Year's Eve 12:00–02:00 per Vienna Tourism; next-day close needs special date handling."
+      "notes": "Christmas Eve 11:00–17:00; New Year's Eve 12:00–02:00 per Vienna Tourism; next-day close needs special date handling.",
+      "description": {
+        "ko": "프라터 대관람차 아래에서 겨울 분위기와 놀이공원 시설을 함께 즐길 수 있습니다.",
+        "en": "A winter market by the Giant Ferris Wheel in the Prater."
+      },
+      "photoPlaceId": "A12",
+      "photoIsVenueContext": true
     },
     {
       "id": "almadvent",
@@ -1182,7 +1326,11 @@
         }
       ],
       "status": "listed_dates_not_verified",
-      "notes": "Additional event confirmed in city list; organizer schedule still to be verified."
+      "notes": "Additional event confirmed in city list; organizer schedule still to be verified.",
+      "description": {
+        "ko": "겨울 테마 행사입니다. 정확한 운영기간과 입구 위치를 확인하고 있습니다.",
+        "en": "Winter event; opening dates and entrance still being verified."
+      }
     },
     {
       "id": "remise",
@@ -1224,7 +1372,11 @@
         }
       ],
       "status": "listed_dates_not_verified",
-      "notes": "Dates and venue entrance need verification."
+      "notes": "Dates and venue entrance need verification.",
+      "description": {
+        "ko": "교통박물관에서 열리는 어드벤트 행사입니다. 날짜 확인 후 방문하세요.",
+        "en": "Seasonal event at the transport museum; confirm dates before visiting."
+      }
     },
     {
       "id": "boehmischer-prater",
@@ -1266,7 +1418,11 @@
         }
       ],
       "status": "listed_dates_not_verified",
-      "notes": "Dates and venue entrance need verification."
+      "notes": "Dates and venue entrance need verification.",
+      "description": {
+        "ko": "뵈미셔 프라터의 가족형 겨울 행사입니다. 행사 일정을 확인하고 있습니다.",
+        "en": "Family-oriented winter event; check the current event schedule."
+      }
     },
     {
       "id": "hauptbahnhof",
@@ -1308,7 +1464,11 @@
         }
       ],
       "status": "listed_dates_not_verified",
-      "notes": "Dates and precise area need verification."
+      "notes": "Dates and precise area need verification.",
+      "description": {
+        "ko": "중앙역 인근에서 진행되는 계절 행사입니다. 자세한 장소와 일정을 확인하고 있습니다.",
+        "en": "Seasonal stalls near the main railway station; details pending."
+      }
     },
     {
       "id": "enkplatz",
@@ -1345,7 +1505,11 @@
         }
       ],
       "status": "listed_dates_not_verified",
-      "notes": "Dates not available in city market announcement."
+      "notes": "Dates not available in city market announcement.",
+      "description": {
+        "ko": "짐머링 지역 마켓입니다. 올해 일정과 운영정보 확인이 필요합니다.",
+        "en": "Neighborhood winter market; operating information pending."
+      }
     },
     {
       "id": "hirschstetten",
@@ -1358,9 +1522,13 @@
       "address": "Quadenstraße 15, 1220 Wien, Austria",
       "district": 12,
       "location": {
-        "lat": null,
-        "lon": null,
-        "verification": "pending_exact_entrance_geocoding"
+        "lat": 48.2431,
+        "lon": 16.4743,
+        "verification": "approximate_market_area_center",
+        "precision": "market square or campus area; not verified entrance",
+        "sourceUrl": "https://viennalivingmap.com/data/christkindlmaerkte.json",
+        "sourceKind": "Vienna City OGD ADVENTMARKTOGD where available, otherwise OSM as credited by map dataset",
+        "checkedOn": "2026-12-12"
       },
       "schedule": {
         "season": "2026-2027",
@@ -1414,7 +1582,17 @@
         }
       ],
       "status": "additional_event_dates_recorded",
-      "notes": "Special opening Dec 7–8 10:00–20:00; add exceptions in future holiday schedule logic."
+      "notes": "Special opening Dec 7–8 10:00–20:00; add exceptions in future holiday schedule logic.",
+      "description": {
+        "ko": "히르슈슈테텐 정원에서 크리스마스 전시와 함께 열리는 어드벤트 행사입니다.",
+        "en": "Christmas exhibition and seasonal market in the flower gardens."
+      }
     }
-  ]
+  ],
+  "geoReference": {
+    "url": "https://viennalivingmap.com/data/christkindlmaerkte.json",
+    "published": "2026-11-29",
+    "accessed": "2026-12-12",
+    "attribution": "Stadt Wien Open Data (CC BY 4.0) where available; OpenStreetMap contributors (ODbL) for supplemental placements"
+  }
 }
