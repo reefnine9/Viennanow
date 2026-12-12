@@ -30,6 +30,8 @@ jobs:
             sleep 1
           done
           exit 1
+      - name: Christmas market editorial rankings and photo guide QA
+        run: node scripts/christmas-guide-qa.mjs
       - name: Vienna Christmas market phone map and list QA
         run: node scripts/christmas-market-qa.mjs
       - name: Nearby map tiles, search and live GPS
