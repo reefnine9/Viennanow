@@ -1,0 +1,1420 @@
+{
+  "schemaVersion": 1,
+  "city": "Vienna",
+  "season": "2026-2027",
+  "timeZone": "Europe/Vienna",
+  "asOf": "2026-12-12",
+  "dataPolicy": {
+    "officialPermitCount": 15,
+    "officialStalls": 814,
+    "additionalEventCount": 7,
+    "listingIsNotRealtime": true,
+    "coordinates": "No guessed geocodes; exact site/entrance coordinates pending official geospatial verification.",
+    "schedules": "Dates and hours from city authority unless alternate source explicitly noted; conflicting hours must be resolved before automatic open-now filtering.",
+    "holidays": "Weekly schedules do not automatically account for public holidays. Requires verified holiday overrides.",
+    "photos": "No photos included until commercial reuse rights are checked."
+  },
+  "primarySources": [
+    {
+      "url": "https://presse.wien.gv.at/presse/2026/10/29/wiener-weihnachtsmaerkte-2026-15-maerkte-mit-insgesamt-814-staenden",
+      "role": "MA59 permit list, 2026-10-29"
+    },
+    {
+      "url": "https://www.wien.info/de/aktuell/weihnachten/weihnachtsmaerkte-365008",
+      "role": "WienTourismus 2026/27 market overview"
+    }
+  ],
+  "markets": [
+    {
+      "id": "rathaus",
+      "category": "city_permitted",
+      "name": {
+        "ko": "라트하우스 광장",
+        "de": "Wiener Christkindlmarkt am Rathausplatz",
+        "en": "Wiener Christkindlmarkt am Rathausplatz"
+      },
+      "address": "Rathausplatz, 1010 Wien, Austria",
+      "district": 10,
+      "location": {
+        "lat": null,
+        "lon": null,
+        "verification": "pending_exact_entrance_geocoding"
+      },
+      "schedule": {
+        "season": "2026-2027",
+        "timezone": "Europe/Vienna",
+        "start": "2026-11-13",
+        "end": "2026-12-26",
+        "weekly": {
+          "daily": {
+            "open": "10:00",
+            "close": "22:00"
+          }
+        },
+        "exceptions": {
+          "2026-12-24": {
+            "open": "10:00",
+            "close": "18:30"
+          }
+        }
+      },
+      "stalls": {
+        "total": 97,
+        "food": 22
+      },
+      "tags": [
+        "central",
+        "large",
+        "families"
+      ],
+      "sources": [
+        {
+          "url": "https://presse.wien.gv.at/presse/2026/10/29/wiener-weihnachtsmaerkte-2026-15-maerkte-mit-insgesamt-814-staenden",
+          "kind": "city_market_authority",
+          "checkedOn": "2026-12-12"
+        },
+        {
+          "url": "https://www.christkindlmarkt.at/",
+          "kind": "organizer",
+          "checkedOn": "2026-12-12",
+          "note": "Organizer URL recorded; city schedule remains primary until cross-checked"
+        }
+      ],
+      "status": "official_schedule_recorded"
+    },
+    {
+      "id": "freyung",
+      "category": "city_permitted",
+      "name": {
+        "ko": "프라이융 전통 마켓",
+        "de": "Altwiener Christkindlmarkt",
+        "en": "Altwiener Christkindlmarkt"
+      },
+      "address": "Freyung, 1010 Wien, Austria",
+      "district": 10,
+      "location": {
+        "lat": null,
+        "lon": null,
+        "verification": "pending_exact_entrance_geocoding"
+      },
+      "schedule": {
+        "season": "2026-2027",
+        "timezone": "Europe/Vienna",
+        "start": "2026-11-14",
+        "end": "2026-12-23",
+        "weekly": {
+          "daily": {
+            "open": "10:00",
+            "close": "21:00"
+          }
+        },
+        "exceptions": {}
+      },
+      "stalls": {
+        "total": 57,
+        "food": 16
+      },
+      "tags": [
+        "central",
+        "traditional",
+        "crafts"
+      ],
+      "sources": [
+        {
+          "url": "https://presse.wien.gv.at/presse/2026/10/29/wiener-weihnachtsmaerkte-2026-15-maerkte-mit-insgesamt-814-staenden",
+          "kind": "city_market_authority",
+          "checkedOn": "2026-12-12"
+        },
+        {
+          "url": "https://www.altwiener-markt.at/",
+          "kind": "organizer",
+          "checkedOn": "2026-12-12",
+          "note": "Organizer URL recorded; city schedule remains primary until cross-checked"
+        }
+      ],
+      "status": "official_schedule_recorded"
+    },
+    {
+      "id": "maria-theresien",
+      "category": "city_permitted",
+      "name": {
+        "ko": "마리아 테레지아 광장",
+        "de": "Weihnachtsdorf Maria-Theresien-Platz",
+        "en": "Weihnachtsdorf Maria-Theresien-Platz"
+      },
+      "address": "Maria-Theresien-Platz, 1010 Wien, Austria",
+      "district": 10,
+      "location": {
+        "lat": null,
+        "lon": null,
+        "verification": "pending_exact_entrance_geocoding"
+      },
+      "schedule": {
+        "season": "2026-2027",
+        "timezone": "Europe/Vienna",
+        "start": "2026-11-20",
+        "end": "2026-12-26",
+        "weekly": {
+          "mon": {
+            "open": "11:00",
+            "close": "21:00"
+          },
+          "tue": {
+            "open": "11:00",
+            "close": "21:00"
+          },
+          "wed": {
+            "open": "11:00",
+            "close": "21:00"
+          },
+          "thu": {
+            "open": "11:00",
+            "close": "21:00"
+          },
+          "fri": {
+            "open": "11:00",
+            "close": "22:00"
+          },
+          "sat": {
+            "open": "11:00",
+            "close": "22:00"
+          },
+          "sun": {
+            "open": "11:00",
+            "close": "21:00"
+          }
+        },
+        "exceptions": {
+          "2026-12-24": {
+            "open": "11:00",
+            "close": "16:00"
+          },
+          "2026-12-25": {
+            "open": "11:00",
+            "close": "19:00"
+          },
+          "2026-12-26": {
+            "open": "11:00",
+            "close": "19:00"
+          }
+        }
+      },
+      "stalls": {
+        "total": 44,
+        "food": 13
+      },
+      "tags": [
+        "central",
+        "museums"
+      ],
+      "sources": [
+        {
+          "url": "https://presse.wien.gv.at/presse/2026/10/29/wiener-weihnachtsmaerkte-2026-15-maerkte-mit-insgesamt-814-staenden",
+          "kind": "city_market_authority",
+          "checkedOn": "2026-12-12"
+        },
+        {
+          "url": "https://www.weihnachtsmarkt.at/",
+          "kind": "organizer",
+          "checkedOn": "2026-12-12",
+          "note": "Organizer URL recorded; city schedule remains primary until cross-checked"
+        }
+      ],
+      "status": "official_schedule_recorded"
+    },
+    {
+      "id": "am-hof",
+      "category": "city_permitted",
+      "name": {
+        "ko": "암 호프",
+        "de": "Weihnachtsmarkt Am Hof",
+        "en": "Weihnachtsmarkt Am Hof"
+      },
+      "address": "Am Hof, 1010 Wien, Austria",
+      "district": 10,
+      "location": {
+        "lat": null,
+        "lon": null,
+        "verification": "pending_exact_entrance_geocoding"
+      },
+      "schedule": {
+        "season": "2026-2027",
+        "timezone": "Europe/Vienna",
+        "start": "2026-11-13",
+        "end": "2026-12-23",
+        "weekly": {
+          "mon": {
+            "open": "11:00",
+            "close": "22:00"
+          },
+          "tue": {
+            "open": "11:00",
+            "close": "22:00"
+          },
+          "wed": {
+            "open": "11:00",
+            "close": "22:00"
+          },
+          "thu": {
+            "open": "11:00",
+            "close": "22:00"
+          },
+          "fri": {
+            "open": "10:00",
+            "close": "22:00"
+          },
+          "sat": {
+            "open": "10:00",
+            "close": "22:00"
+          },
+          "sun": {
+            "open": "10:00",
+            "close": "22:00"
+          }
+        },
+        "exceptions": {}
+      },
+      "stalls": {
+        "total": 76,
+        "food": 25
+      },
+      "tags": [
+        "central",
+        "crafts"
+      ],
+      "sources": [
+        {
+          "url": "https://presse.wien.gv.at/presse/2026/10/29/wiener-weihnachtsmaerkte-2026-15-maerkte-mit-insgesamt-814-staenden",
+          "kind": "city_market_authority",
+          "checkedOn": "2026-12-12"
+        },
+        {
+          "url": "https://www.weihnachtsmarkt-hof.at/",
+          "kind": "organizer",
+          "checkedOn": "2026-12-12",
+          "note": "Organizer URL recorded; city schedule remains primary until cross-checked"
+        }
+      ],
+      "status": "official_schedule_recorded",
+      "scheduleNote": "City lists 22:00 closing; tourism describes market sales through 21:00 and gastronomy until 22:00. Public holiday override needs verification."
+    },
+    {
+      "id": "stephansplatz",
+      "category": "city_permitted",
+      "name": {
+        "ko": "슈테판 광장",
+        "de": "Weihnachtsdorf am Stephansplatz",
+        "en": "Weihnachtsdorf am Stephansplatz"
+      },
+      "address": "Stephansplatz, 1010 Wien, Austria",
+      "district": 10,
+      "location": {
+        "lat": null,
+        "lon": null,
+        "verification": "pending_exact_entrance_geocoding"
+      },
+      "schedule": {
+        "season": "2026-2027",
+        "timezone": "Europe/Vienna",
+        "start": "2026-11-06",
+        "end": "2026-12-24",
+        "weekly": {
+          "daily": {
+            "open": "11:00",
+            "close": "21:00"
+          }
+        },
+        "exceptions": {
+          "2026-12-24": {
+            "open": "11:00",
+            "close": "16:00"
+          }
+        }
+      },
+      "stalls": {
+        "total": 44,
+        "food": 10
+      },
+      "tags": [
+        "central",
+        "cathedral"
+      ],
+      "sources": [
+        {
+          "url": "https://presse.wien.gv.at/presse/2026/10/29/wiener-weihnachtsmaerkte-2026-15-maerkte-mit-insgesamt-814-staenden",
+          "kind": "city_market_authority",
+          "checkedOn": "2026-12-12"
+        },
+        {
+          "url": "https://www.weihnachtsdorf.at/",
+          "kind": "organizer",
+          "checkedOn": "2026-12-12",
+          "note": "Organizer URL recorded; city schedule remains primary until cross-checked"
+        }
+      ],
+      "status": "official_schedule_recorded",
+      "scheduleConflicts": [
+        {
+          "field": "end",
+          "value": "2026-12-26",
+          "source": "https://www.wien.info/de/aktuell/weihnachten/weihnachtsmaerkte-365008"
+        },
+        {
+          "field": "holidayHours",
+          "value": "2026-12-25 / 2026-12-26 11:00–19:00",
+          "source": "https://www.wien.info/de/aktuell/weihnachten/weihnachtsmaerkte-365008"
+        }
+      ],
+      "verification": "organizer_confirmation_required",
+      "scheduleNote": "City closes 24 Dec; Vienna Tourism lists through 26 Dec. Never label Dec 25/26 definitively closed/open before organizer confirmation."
+    },
+    {
+      "id": "belvedere",
+      "category": "city_permitted",
+      "name": {
+        "ko": "벨베데레 궁전",
+        "de": "K&K Weihnachtsmarkt Schloss Belvedere",
+        "en": "K&K Weihnachtsmarkt Schloss Belvedere"
+      },
+      "address": "Oberes Belvedere, Prinz-Eugen-Straße 27, 1030 Wien, Austria",
+      "district": 10,
+      "location": {
+        "lat": null,
+        "lon": null,
+        "verification": "pending_exact_entrance_geocoding"
+      },
+      "schedule": {
+        "season": "2026-2027",
+        "timezone": "Europe/Vienna",
+        "start": "2026-11-20",
+        "end": "2026-12-31",
+        "weekly": {
+          "mon": {
+            "open": "11:00",
+            "close": "21:00"
+          },
+          "tue": {
+            "open": "11:00",
+            "close": "21:00"
+          },
+          "wed": {
+            "open": "11:00",
+            "close": "21:00"
+          },
+          "thu": {
+            "open": "11:00",
+            "close": "21:00"
+          },
+          "fri": {
+            "open": "11:00",
+            "close": "21:00"
+          },
+          "sat": {
+            "open": "10:00",
+            "close": "23:00"
+          },
+          "sun": {
+            "open": "10:00",
+            "close": "23:00"
+          }
+        },
+        "exceptions": {}
+      },
+      "stalls": {
+        "total": 38,
+        "food": 6
+      },
+      "tags": [
+        "palace",
+        "photo"
+      ],
+      "sources": [
+        {
+          "url": "https://presse.wien.gv.at/presse/2026/10/29/wiener-weihnachtsmaerkte-2026-15-maerkte-mit-insgesamt-814-staenden",
+          "kind": "city_market_authority",
+          "checkedOn": "2026-12-12"
+        },
+        {
+          "url": "https://www.kkweihnachtsmarkt.at/",
+          "kind": "organizer",
+          "checkedOn": "2026-12-12",
+          "note": "Organizer URL recorded; city schedule remains primary until cross-checked"
+        }
+      ],
+      "status": "official_schedule_recorded",
+      "scheduleNote": "City reports 24–31 Dec 11:00–17:00, Tourism reports 24 Dec and 31 Dec 11:00–17:00 and weekends through 21:00.",
+      "scheduleConflicts": [
+        {
+          "field": "holidayPeriod",
+          "value": "2026-12-24 to 2026-12-31 daily 11:00–17:00",
+          "source": "https://presse.wien.gv.at/presse/2026/10/29/wiener-weihnachtsmaerkte-2026-15-maerkte-mit-insgesamt-814-staenden"
+        },
+        {
+          "field": "weekends",
+          "value": "10:00–21:00",
+          "source": "https://www.wien.info/de/aktuell/weihnachten/weihnachtsmaerkte-365008"
+        }
+      ],
+      "verification": "organizer_confirmation_required"
+    },
+    {
+      "id": "schwarzenberg",
+      "category": "city_permitted",
+      "name": {
+        "ko": "슈바르첸베르크 광장",
+        "de": "Weihnachtszauber Schwarzenbergplatz",
+        "en": "Weihnachtszauber Schwarzenbergplatz"
+      },
+      "address": "Schwarzenbergplatz, 1030 Wien, Austria",
+      "district": 10,
+      "location": {
+        "lat": null,
+        "lon": null,
+        "verification": "pending_exact_entrance_geocoding"
+      },
+      "schedule": {
+        "season": "2026-2027",
+        "timezone": "Europe/Vienna",
+        "start": "2026-11-13",
+        "end": "2026-12-26",
+        "weekly": {
+          "mon": {
+            "open": "11:00",
+            "close": "21:00"
+          },
+          "tue": {
+            "open": "11:00",
+            "close": "21:00"
+          },
+          "wed": {
+            "open": "11:00",
+            "close": "21:00"
+          },
+          "thu": {
+            "open": "11:00",
+            "close": "21:00"
+          },
+          "fri": {
+            "open": "11:00",
+            "close": "21:00"
+          },
+          "sat": {
+            "open": "10:00",
+            "close": "21:00"
+          },
+          "sun": {
+            "open": "10:00",
+            "close": "21:00"
+          }
+        },
+        "exceptions": {
+          "2026-12-24": {
+            "open": "11:00",
+            "close": "16:00"
+          },
+          "2026-12-25": {
+            "open": "11:00",
+            "close": "19:00"
+          },
+          "2026-12-26": {
+            "open": "11:00",
+            "close": "19:00"
+          }
+        }
+      },
+      "stalls": {
+        "total": 48,
+        "food": 14
+      },
+      "tags": [
+        "new2026",
+        "lights",
+        "central"
+      ],
+      "sources": [
+        {
+          "url": "https://presse.wien.gv.at/presse/2026/10/29/wiener-weihnachtsmaerkte-2026-15-maerkte-mit-insgesamt-814-staenden",
+          "kind": "city_market_authority",
+          "checkedOn": "2026-12-12"
+        },
+        {
+          "url": "https://www.weihnachtsmarkt.at/",
+          "kind": "organizer",
+          "checkedOn": "2026-12-12",
+          "note": "Organizer URL recorded; city schedule remains primary until cross-checked"
+        }
+      ],
+      "status": "official_schedule_recorded",
+      "scheduleNote": "Check whether selected Schwarzenbergplatz pin belongs to market area near Hochstrahlbrunnen."
+    },
+    {
+      "id": "karlsplatz",
+      "category": "city_permitted",
+      "name": {
+        "ko": "카를스플라츠 아트 어드벤트",
+        "de": "Art Advent am Karlsplatz",
+        "en": "Art Advent am Karlsplatz"
+      },
+      "address": "Resselpark, Karlsplatz, 1040 Wien, Austria",
+      "district": 10,
+      "location": {
+        "lat": null,
+        "lon": null,
+        "verification": "pending_exact_entrance_geocoding"
+      },
+      "schedule": {
+        "season": "2026-2027",
+        "timezone": "Europe/Vienna",
+        "start": "2026-11-13",
+        "end": "2026-12-23",
+        "weekly": {
+          "daily": {
+            "open": "11:00",
+            "close": "21:00"
+          }
+        },
+        "exceptions": {}
+      },
+      "stalls": {
+        "total": 83,
+        "food": 12
+      },
+      "tags": [
+        "crafts",
+        "organic",
+        "families"
+      ],
+      "sources": [
+        {
+          "url": "https://presse.wien.gv.at/presse/2026/10/29/wiener-weihnachtsmaerkte-2026-15-maerkte-mit-insgesamt-814-staenden",
+          "kind": "city_market_authority",
+          "checkedOn": "2026-12-12"
+        },
+        {
+          "url": "https://www.artadvent.at/",
+          "kind": "organizer",
+          "checkedOn": "2026-12-12",
+          "note": "Organizer URL recorded; city schedule remains primary until cross-checked"
+        }
+      ],
+      "status": "official_schedule_recorded",
+      "scheduleConflicts": [
+        {
+          "field": "hours",
+          "value": "12:00–20:00; gastronomy until 21:00",
+          "source": "https://www.wien.info/de/aktuell/weihnachten/weihnachtsmaerkte-365008"
+        }
+      ],
+      "verification": "organizer_confirmation_required"
+    },
+    {
+      "id": "spittelberg",
+      "category": "city_permitted",
+      "name": {
+        "ko": "슈피텔베르크 골목",
+        "de": "Weihnachtsmarkt am Spittelberg",
+        "en": "Weihnachtsmarkt am Spittelberg"
+      },
+      "address": "Spittelberggasse, Stiftgasse, Schrankgasse, Gutenberggasse, 1070 Wien, Austria",
+      "district": 10,
+      "location": {
+        "lat": null,
+        "lon": null,
+        "verification": "pending_exact_entrance_geocoding"
+      },
+      "schedule": {
+        "season": "2026-2027",
+        "timezone": "Europe/Vienna",
+        "start": "2026-11-13",
+        "end": "2026-12-23",
+        "weekly": {
+          "mon": {
+            "open": "14:00",
+            "close": "21:30"
+          },
+          "tue": {
+            "open": "14:00",
+            "close": "21:30"
+          },
+          "wed": {
+            "open": "14:00",
+            "close": "21:30"
+          },
+          "thu": {
+            "open": "14:00",
+            "close": "21:30"
+          },
+          "fri": {
+            "open": "14:00",
+            "close": "21:30"
+          },
+          "sat": {
+            "open": "11:00",
+            "close": "21:30"
+          },
+          "sun": {
+            "open": "11:00",
+            "close": "21:30"
+          }
+        },
+        "exceptions": {}
+      },
+      "stalls": {
+        "total": 122,
+        "food": 22
+      },
+      "tags": [
+        "crafts",
+        "lanes"
+      ],
+      "sources": [
+        {
+          "url": "https://presse.wien.gv.at/presse/2026/10/29/wiener-weihnachtsmaerkte-2026-15-maerkte-mit-insgesamt-814-staenden",
+          "kind": "city_market_authority",
+          "checkedOn": "2026-12-12"
+        },
+        {
+          "url": "https://www.spittelberg.at/",
+          "kind": "organizer",
+          "checkedOn": "2026-12-12",
+          "note": "Organizer URL recorded; city schedule remains primary until cross-checked"
+        }
+      ],
+      "status": "official_schedule_recorded",
+      "locationNote": "Multi-street venue: choose one organizer-confirmed central meeting point before map pins."
+    },
+    {
+      "id": "akh-campus",
+      "category": "city_permitted",
+      "name": {
+        "ko": "구 AKH 대학 캠퍼스",
+        "de": "Weihnachtsdorf am Campus der Universität Wien",
+        "en": "Weihnachtsdorf am Campus der Universität Wien"
+      },
+      "address": "Alserstraße/Spitalgasse, Hof 1, Altes AKH, 1090 Wien, Austria",
+      "district": 10,
+      "location": {
+        "lat": null,
+        "lon": null,
+        "verification": "pending_exact_entrance_geocoding"
+      },
+      "schedule": {
+        "season": "2026-2027",
+        "timezone": "Europe/Vienna",
+        "start": "2026-11-13",
+        "end": "2026-12-23",
+        "weekly": {
+          "mon": {
+            "open": "14:00",
+            "close": "22:00"
+          },
+          "tue": {
+            "open": "14:00",
+            "close": "22:00"
+          },
+          "wed": {
+            "open": "14:00",
+            "close": "22:00"
+          },
+          "thu": {
+            "open": "14:00",
+            "close": "23:00"
+          },
+          "fri": {
+            "open": "14:00",
+            "close": "23:00"
+          },
+          "sat": {
+            "open": "11:00",
+            "close": "23:00"
+          },
+          "sun": {
+            "open": "12:00",
+            "close": "21:00"
+          }
+        },
+        "exceptions": {
+          "2026-12-23": {
+            "open": "14:00",
+            "close": "20:00"
+          }
+        }
+      },
+      "stalls": {
+        "total": 43,
+        "food": 12
+      },
+      "tags": [
+        "families",
+        "campus"
+      ],
+      "sources": [
+        {
+          "url": "https://presse.wien.gv.at/presse/2026/10/29/wiener-weihnachtsmaerkte-2026-15-maerkte-mit-insgesamt-814-staenden",
+          "kind": "city_market_authority",
+          "checkedOn": "2026-12-12"
+        },
+        {
+          "url": "https://www.weihnachtsdorf.at/",
+          "kind": "organizer",
+          "checkedOn": "2026-12-12",
+          "note": "Organizer URL recorded; city schedule remains primary until cross-checked"
+        }
+      ],
+      "status": "official_schedule_recorded",
+      "scheduleNote": "Dec 23 shortened per Vienna Tourism."
+    },
+    {
+      "id": "favoriten",
+      "category": "city_permitted",
+      "name": {
+        "ko": "파보리텐",
+        "de": "Adventmarkt Favoriten",
+        "en": "Adventmarkt Favoriten"
+      },
+      "address": "Favoritenstraße pedestrian zone, 1100 Wien, Austria",
+      "district": 11,
+      "location": {
+        "lat": null,
+        "lon": null,
+        "verification": "pending_exact_entrance_geocoding"
+      },
+      "schedule": {
+        "season": "2026-2027",
+        "timezone": "Europe/Vienna",
+        "start": "2026-11-06",
+        "end": "2026-12-24",
+        "weekly": {
+          "daily": {
+            "open": "09:00",
+            "close": "20:00"
+          }
+        },
+        "exceptions": {
+          "2026-12-24": {
+            "open": "09:00",
+            "close": "17:00"
+          }
+        }
+      },
+      "stalls": {
+        "total": 19,
+        "food": 3
+      },
+      "tags": [
+        "local"
+      ],
+      "sources": [
+        {
+          "url": "https://presse.wien.gv.at/presse/2026/10/29/wiener-weihnachtsmaerkte-2026-15-maerkte-mit-insgesamt-814-staenden",
+          "kind": "city_market_authority",
+          "checkedOn": "2026-12-12"
+        },
+        {
+          "url": "https://www.vzfm.at/",
+          "kind": "organizer",
+          "checkedOn": "2026-12-12",
+          "note": "Organizer URL recorded; city schedule remains primary until cross-checked"
+        }
+      ],
+      "status": "official_schedule_recorded",
+      "locationNote": "Pedestrian zone is long; exact market footprint needs validation."
+    },
+    {
+      "id": "meidling",
+      "category": "city_permitted",
+      "name": {
+        "ko": "마이들링 플라츨",
+        "de": "Weihnachtszauber Meidlinger Platzl",
+        "en": "Weihnachtszauber Meidlinger Platzl"
+      },
+      "address": "Meidlinger Platzl, 1120 Wien, Austria",
+      "district": 11,
+      "location": {
+        "lat": null,
+        "lon": null,
+        "verification": "pending_exact_entrance_geocoding"
+      },
+      "schedule": {
+        "season": "2026-2027",
+        "timezone": "Europe/Vienna",
+        "start": "2026-11-06",
+        "end": "2026-12-24",
+        "weekly": {
+          "daily": {
+            "open": "10:00",
+            "close": "20:00"
+          }
+        },
+        "exceptions": {}
+      },
+      "stalls": {
+        "total": 10,
+        "food": 1
+      },
+      "tags": [
+        "local"
+      ],
+      "sources": [
+        {
+          "url": "https://presse.wien.gv.at/presse/2026/10/29/wiener-weihnachtsmaerkte-2026-15-maerkte-mit-insgesamt-814-staenden",
+          "kind": "city_market_authority",
+          "checkedOn": "2026-12-12"
+        }
+      ],
+      "status": "official_schedule_recorded"
+    },
+    {
+      "id": "schoenbrunn",
+      "category": "city_permitted",
+      "name": {
+        "ko": "쇤브룬 궁전",
+        "de": "Weihnachtsmarkt Schloss Schönbrunn",
+        "en": "Weihnachtsmarkt Schloss Schönbrunn"
+      },
+      "address": "Schloss Schönbrunn, Ehrenhof, 1130 Wien, Austria",
+      "district": 11,
+      "location": {
+        "lat": null,
+        "lon": null,
+        "verification": "pending_exact_entrance_geocoding"
+      },
+      "schedule": {
+        "season": "2026-2027",
+        "timezone": "Europe/Vienna",
+        "start": "2026-11-06",
+        "end": "2027-01-06",
+        "weekly": {
+          "daily": {
+            "open": "10:00",
+            "close": "21:00"
+          }
+        },
+        "exceptions": {
+          "2026-12-24": {
+            "open": "10:00",
+            "close": "16:00"
+          }
+        }
+      },
+      "stalls": {
+        "total": 99,
+        "food": 32
+      },
+      "tags": [
+        "palace",
+        "families",
+        "newyear"
+      ],
+      "sources": [
+        {
+          "url": "https://presse.wien.gv.at/presse/2026/10/29/wiener-weihnachtsmaerkte-2026-15-maerkte-mit-insgesamt-814-staenden",
+          "kind": "city_permit",
+          "checkedOn": "2026-12-12",
+          "note": "Permit list through Dec 24"
+        },
+        {
+          "url": "https://www.weihnachtsmarkt-schoenbrunn.at/",
+          "kind": "organizer",
+          "checkedOn": "2026-12-12",
+          "note": "Event through Jan 6"
+        },
+        {
+          "url": "https://www.wien.info/de/aktuell/weihnachten/weihnachtsmaerkte-365008",
+          "kind": "tourism",
+          "checkedOn": "2026-12-12",
+          "note": "Dec 25–Jan 6 10:00–19:00"
+        }
+      ],
+      "status": "official_schedule_recorded",
+      "scheduleConflicts": [
+        {
+          "field": "end",
+          "value": "2026-12-24",
+          "source": "https://presse.wien.gv.at/presse/2026/10/29/wiener-weihnachtsmaerkte-2026-15-maerkte-mit-insgesamt-814-staenden"
+        }
+      ],
+      "scheduleNote": "Organizer/tourism extension to Jan 6; 25 Dec–6 Jan hours 10:00–19:00 per Tourism.",
+      "verification": "extended_period_confirmed"
+    },
+    {
+      "id": "tuerkenschanzpark",
+      "category": "city_permitted",
+      "name": {
+        "ko": "튀르켄샨츠 공원",
+        "de": "Weihnachtsmarkt im Türkenschanzpark",
+        "en": "Weihnachtsmarkt im Türkenschanzpark"
+      },
+      "address": "Türkenschanzpark, 1180 Wien, Austria",
+      "district": 11,
+      "location": {
+        "lat": null,
+        "lon": null,
+        "verification": "pending_exact_entrance_geocoding"
+      },
+      "schedule": {
+        "season": "2026-2027",
+        "timezone": "Europe/Vienna",
+        "start": "2026-11-13",
+        "end": "2026-12-23",
+        "weekly": {
+          "mon": {
+            "open": "15:00",
+            "close": "22:00"
+          },
+          "tue": {
+            "open": "15:00",
+            "close": "22:00"
+          },
+          "wed": {
+            "open": "15:00",
+            "close": "22:00"
+          },
+          "thu": {
+            "open": "15:00",
+            "close": "22:00"
+          },
+          "fri": {
+            "open": "15:00",
+            "close": "22:00"
+          },
+          "sat": {
+            "open": "12:00",
+            "close": "22:00"
+          },
+          "sun": {
+            "open": "12:00",
+            "close": "22:00"
+          }
+        },
+        "exceptions": {}
+      },
+      "stalls": {
+        "total": 21,
+        "food": 7
+      },
+      "tags": [
+        "park",
+        "families"
+      ],
+      "sources": [
+        {
+          "url": "https://presse.wien.gv.at/presse/2026/10/29/wiener-weihnachtsmaerkte-2026-15-maerkte-mit-insgesamt-814-staenden",
+          "kind": "city_market_authority",
+          "checkedOn": "2026-12-12"
+        },
+        {
+          "url": "https://www.weihnachtimpark.at/",
+          "kind": "organizer",
+          "checkedOn": "2026-12-12",
+          "note": "Organizer URL recorded; city schedule remains primary until cross-checked"
+        }
+      ],
+      "status": "official_schedule_recorded",
+      "scheduleConflicts": [
+        {
+          "field": "hours",
+          "value": "Mon–Fri 15:00–21:00 Sat/Sun/holiday 12:00–21:00",
+          "source": "https://www.wien.info/de/aktuell/weihnachten/weihnachtsmaerkte-365008"
+        }
+      ],
+      "verification": "organizer_confirmation_required"
+    },
+    {
+      "id": "franz-jonas",
+      "category": "city_permitted",
+      "name": {
+        "ko": "프란츠 요나스 광장",
+        "de": "Weihnachtsmarkt am Franz-Jonas-Platz",
+        "en": "Weihnachtsmarkt am Franz-Jonas-Platz"
+      },
+      "address": "Franz-Jonas-Platz, 1210 Wien, Austria",
+      "district": 12,
+      "location": {
+        "lat": null,
+        "lon": null,
+        "verification": "pending_exact_entrance_geocoding"
+      },
+      "schedule": {
+        "season": "2026-2027",
+        "timezone": "Europe/Vienna",
+        "start": "2026-11-06",
+        "end": "2026-12-24",
+        "weekly": {
+          "daily": {
+            "open": "08:00",
+            "close": "22:00"
+          }
+        },
+        "exceptions": {}
+      },
+      "stalls": {
+        "total": 13,
+        "food": 3
+      },
+      "tags": [
+        "local"
+      ],
+      "sources": [
+        {
+          "url": "https://presse.wien.gv.at/presse/2026/10/29/wiener-weihnachtsmaerkte-2026-15-maerkte-mit-insgesamt-814-staenden",
+          "kind": "city_market_authority",
+          "checkedOn": "2026-12-12"
+        }
+      ],
+      "status": "official_schedule_recorded"
+    },
+    {
+      "id": "riesenrad",
+      "category": "additional_winter_event",
+      "name": {
+        "ko": "프라터 겨울 마켓",
+        "de": "Wintermarkt am Riesenradplatz",
+        "en": "Wintermarkt am Riesenradplatz"
+      },
+      "address": "Riesenradplatz, 1020 Wien, Austria",
+      "district": 10,
+      "location": {
+        "lat": null,
+        "lon": null,
+        "verification": "pending_exact_entrance_geocoding"
+      },
+      "schedule": {
+        "season": "2026-2027",
+        "timezone": "Europe/Vienna",
+        "start": "2026-11-20",
+        "end": "2027-01-06",
+        "weekly": {
+          "mon": {
+            "open": "12:00",
+            "close": "22:00"
+          },
+          "tue": {
+            "open": "12:00",
+            "close": "22:00"
+          },
+          "wed": {
+            "open": "12:00",
+            "close": "22:00"
+          },
+          "thu": {
+            "open": "12:00",
+            "close": "22:00"
+          },
+          "fri": {
+            "open": "12:00",
+            "close": "22:00"
+          },
+          "sat": {
+            "open": "11:00",
+            "close": "22:00"
+          },
+          "sun": {
+            "open": "11:00",
+            "close": "22:00"
+          }
+        },
+        "exceptions": {
+          "2026-12-24": {
+            "open": "11:00",
+            "close": "17:00"
+          }
+        }
+      },
+      "stalls": null,
+      "tags": [
+        "prater",
+        "music",
+        "newyear"
+      ],
+      "sources": [
+        {
+          "url": "https://presse.wien.gv.at/presse/2026/10/29/wiener-weihnachtsmaerkte-2026-15-maerkte-mit-insgesamt-814-staenden",
+          "kind": "city_additional_event_listing",
+          "checkedOn": "2026-12-12"
+        },
+        {
+          "url": "https://www.wintermarkt.at/",
+          "kind": "organizer_or_city",
+          "checkedOn": "2026-12-12"
+        }
+      ],
+      "status": "additional_event_dates_recorded",
+      "notes": "Christmas Eve 11:00–17:00; New Year's Eve 12:00–02:00 per Vienna Tourism; next-day close needs special date handling."
+    },
+    {
+      "id": "almadvent",
+      "category": "additional_winter_event",
+      "name": {
+        "ko": "알마드벤트",
+        "de": "Almadvent",
+        "en": "Almadvent"
+      },
+      "address": "Messeplatz, 1020 Wien, Austria",
+      "district": 10,
+      "location": {
+        "lat": null,
+        "lon": null,
+        "verification": "pending_exact_entrance_geocoding"
+      },
+      "schedule": {
+        "season": "2026-2027",
+        "timezone": "Europe/Vienna",
+        "start": null,
+        "end": null,
+        "weekly": null,
+        "exceptions": {}
+      },
+      "stalls": null,
+      "tags": [
+        "winter"
+      ],
+      "sources": [
+        {
+          "url": "https://presse.wien.gv.at/presse/2026/10/29/wiener-weihnachtsmaerkte-2026-15-maerkte-mit-insgesamt-814-staenden",
+          "kind": "city_additional_event_listing",
+          "checkedOn": "2026-12-12"
+        },
+        {
+          "url": "https://www.almadvent.at/",
+          "kind": "organizer_or_city",
+          "checkedOn": "2026-12-12"
+        }
+      ],
+      "status": "listed_dates_not_verified",
+      "notes": "Additional event confirmed in city list; organizer schedule still to be verified."
+    },
+    {
+      "id": "remise",
+      "category": "additional_winter_event",
+      "name": {
+        "ko": "레미제 박물관 어드벤트",
+        "de": "Adventmarkt im Verkehrsmuseum Remise",
+        "en": "Adventmarkt im Verkehrsmuseum Remise"
+      },
+      "address": "Ludwig-Koeßler-Platz, 1030 Wien, Austria",
+      "district": 10,
+      "location": {
+        "lat": null,
+        "lon": null,
+        "verification": "pending_exact_entrance_geocoding"
+      },
+      "schedule": {
+        "season": "2026-2027",
+        "timezone": "Europe/Vienna",
+        "start": null,
+        "end": null,
+        "weekly": null,
+        "exceptions": {}
+      },
+      "stalls": null,
+      "tags": [
+        "museum"
+      ],
+      "sources": [
+        {
+          "url": "https://presse.wien.gv.at/presse/2026/10/29/wiener-weihnachtsmaerkte-2026-15-maerkte-mit-insgesamt-814-staenden",
+          "kind": "city_additional_event_listing",
+          "checkedOn": "2026-12-12"
+        },
+        {
+          "url": "https://www.wienerlinien.at/adventmarkt-remise",
+          "kind": "organizer_or_city",
+          "checkedOn": "2026-12-12"
+        }
+      ],
+      "status": "listed_dates_not_verified",
+      "notes": "Dates and venue entrance need verification."
+    },
+    {
+      "id": "boehmischer-prater",
+      "category": "additional_winter_event",
+      "name": {
+        "ko": "뵈미셔 프라터 겨울 마켓",
+        "de": "Winterzauber im Böhmischen Prater",
+        "en": "Winterzauber im Böhmischen Prater"
+      },
+      "address": "Böhmischer Prater, 1100 Wien, Austria",
+      "district": 11,
+      "location": {
+        "lat": null,
+        "lon": null,
+        "verification": "pending_exact_entrance_geocoding"
+      },
+      "schedule": {
+        "season": "2026-2027",
+        "timezone": "Europe/Vienna",
+        "start": null,
+        "end": null,
+        "weekly": null,
+        "exceptions": {}
+      },
+      "stalls": null,
+      "tags": [
+        "families"
+      ],
+      "sources": [
+        {
+          "url": "https://presse.wien.gv.at/presse/2026/10/29/wiener-weihnachtsmaerkte-2026-15-maerkte-mit-insgesamt-814-staenden",
+          "kind": "city_additional_event_listing",
+          "checkedOn": "2026-12-12"
+        },
+        {
+          "url": "https://www.boehmischer-prater.com/winterzauber",
+          "kind": "organizer_or_city",
+          "checkedOn": "2026-12-12"
+        }
+      ],
+      "status": "listed_dates_not_verified",
+      "notes": "Dates and venue entrance need verification."
+    },
+    {
+      "id": "hauptbahnhof",
+      "category": "additional_winter_event",
+      "name": {
+        "ko": "비엔나 중앙역 크리스마스 행사",
+        "de": "Weihnachten am Wiener Hauptbahnhof",
+        "en": "Weihnachten am Wiener Hauptbahnhof"
+      },
+      "address": "Wien Hauptbahnhof, 1100 Wien, Austria",
+      "district": 11,
+      "location": {
+        "lat": null,
+        "lon": null,
+        "verification": "pending_exact_entrance_geocoding"
+      },
+      "schedule": {
+        "season": "2026-2027",
+        "timezone": "Europe/Vienna",
+        "start": null,
+        "end": null,
+        "weekly": null,
+        "exceptions": {}
+      },
+      "stalls": null,
+      "tags": [
+        "station"
+      ],
+      "sources": [
+        {
+          "url": "https://presse.wien.gv.at/presse/2026/10/29/wiener-weihnachtsmaerkte-2026-15-maerkte-mit-insgesamt-814-staenden",
+          "kind": "city_additional_event_listing",
+          "checkedOn": "2026-12-12"
+        },
+        {
+          "url": "https://www.volxfest.at/",
+          "kind": "organizer_or_city",
+          "checkedOn": "2026-12-12"
+        }
+      ],
+      "status": "listed_dates_not_verified",
+      "notes": "Dates and precise area need verification."
+    },
+    {
+      "id": "enkplatz",
+      "category": "additional_winter_event",
+      "name": {
+        "ko": "짐머링 크리스마스 마켓",
+        "de": "Simmeringer Christkindlmarkt",
+        "en": "Simmeringer Christkindlmarkt"
+      },
+      "address": "Enkplatz, 1110 Wien, Austria",
+      "district": 11,
+      "location": {
+        "lat": null,
+        "lon": null,
+        "verification": "pending_exact_entrance_geocoding"
+      },
+      "schedule": {
+        "season": "2026-2027",
+        "timezone": "Europe/Vienna",
+        "start": null,
+        "end": null,
+        "weekly": null,
+        "exceptions": {}
+      },
+      "stalls": null,
+      "tags": [
+        "local"
+      ],
+      "sources": [
+        {
+          "url": "https://presse.wien.gv.at/presse/2026/10/29/wiener-weihnachtsmaerkte-2026-15-maerkte-mit-insgesamt-814-staenden",
+          "kind": "city_additional_event_listing",
+          "checkedOn": "2026-12-12"
+        }
+      ],
+      "status": "listed_dates_not_verified",
+      "notes": "Dates not available in city market announcement."
+    },
+    {
+      "id": "hirschstetten",
+      "category": "additional_winter_event",
+      "name": {
+        "ko": "히르슈슈테텐 크리스마스 전시",
+        "de": "Weihnachtsausstellung in den Blumengärten Hirschstetten",
+        "en": "Weihnachtsausstellung in den Blumengärten Hirschstetten"
+      },
+      "address": "Quadenstraße 15, 1220 Wien, Austria",
+      "district": 12,
+      "location": {
+        "lat": null,
+        "lon": null,
+        "verification": "pending_exact_entrance_geocoding"
+      },
+      "schedule": {
+        "season": "2026-2027",
+        "timezone": "Europe/Vienna",
+        "start": "2026-11-12",
+        "end": "2026-12-20",
+        "weekly": {
+          "thu": {
+            "open": "10:00",
+            "close": "20:00"
+          },
+          "fri": {
+            "open": "10:00",
+            "close": "20:00"
+          },
+          "sat": {
+            "open": "10:00",
+            "close": "20:00"
+          },
+          "sun": {
+            "open": "10:00",
+            "close": "20:00"
+          }
+        },
+        "exceptions": {
+          "2026-12-07": {
+            "open": "10:00",
+            "close": "20:00"
+          },
+          "2026-12-08": {
+            "open": "10:00",
+            "close": "20:00"
+          }
+        }
+      },
+      "stalls": null,
+      "tags": [
+        "garden",
+        "families"
+      ],
+      "sources": [
+        {
+          "url": "https://presse.wien.gv.at/presse/2026/10/29/wiener-weihnachtsmaerkte-2026-15-maerkte-mit-insgesamt-814-staenden",
+          "kind": "city_additional_event_listing",
+          "checkedOn": "2026-12-12"
+        },
+        {
+          "url": "https://www.wien.info/de/aktuell/weihnachten/weihnachtsmaerkte-365008",
+          "kind": "organizer_or_city",
+          "checkedOn": "2026-12-12"
+        }
+      ],
+      "status": "additional_event_dates_recorded",
+      "notes": "Special opening Dec 7–8 10:00–20:00; add exceptions in future holiday schedule logic."
+    }
+  ]
+}
