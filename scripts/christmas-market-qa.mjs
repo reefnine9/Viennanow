@@ -62,6 +62,27 @@ try{
   await page.waitForURL(/\/christmas\.html/);
   await page.waitForFunction(()=>document.querySelectorAll('.xmas-pin').length===17);
  }
+ // Simulate unavailable primary CDN scripts/styles. Local CSS and the alternative CDN
+ // must still render the interactive Christmas market pins and visible map tiles.
+ const fallbackPage=await context.newPage();
+ const fallbackErrors=[];
+ fallbackPage.on('pageerror',err=>fallbackErrors.push(err.message));
+ await fallbackPage.route('https://unpkg.com/leaflet@1.9.4/dist/leaflet.js',route=>route.abort());
+ await fallbackPage.route('https://unpkg.com/leaflet@1.9.4/dist/leaflet.css',route=>route.abort());
+ await fallbackPage.route('https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js',async route=>{
+  const content=await fs.readFile('node_modules/leaflet/dist/leaflet.js','utf8');
+  await route.fulfill({status:200,contentType:'application/javascript',body:content});
+ });
+ await fallbackPage.route(/^https:\/\/mapsneu\.wien\.gv\.at\/basemap\//,route=>route.abort());
+ await fallbackPage.route(/^https:\/\/tile\.openstreetmap\.org\//,route=>route.fulfill({status:200,contentType:'image/png',body:png}));
+ await fallbackPage.route(/^https:\/\/(?:commons\.wikimedia\.org|upload\.wikimedia\.org)\//,route=>route.abort());
+ await fallbackPage.goto(base+'/christmas.html',{waitUntil:'domcontentloaded'});
+ await fallbackPage.waitForFunction(()=>document.querySelectorAll('.xmas-pin').length===17,{timeout:15000});
+ await fallbackPage.waitForFunction(()=>document.querySelectorAll('.leaflet-tile-loaded').length>0,{timeout:15000});
+ const tilePos=await fallbackPage.locator('.leaflet-tile-loaded').first().evaluate(el=>getComputedStyle(el).position);
+ assert.equal(tilePos,'absolute','locally bundled Leaflet positioning works without CDN CSS');
+ assert.deepEqual(fallbackErrors,[],'no JS exceptions when primary Leaflet CDN is blocked');
+ await fallbackPage.close();
  assert.equal(errors.length,0,'no uncaught page JS errors: '+errors.join('; '));
  console.log('Christmas market QA PASSED: 17 map pins, viable fallback tiles, filters, details, credits, English and home shortcut');
 }catch(e){
