@@ -1,0 +1,482 @@
+{
+  "schemaVersion": 1,
+  "season": "2026-2027",
+  "asOf": "2026-12-12",
+  "rankingMethod": {
+    "ko": "ViennaNow 편집 추천 순위. 공식 발표나 이용자 평점 순위가 아니며, 첫 여행의 대표성·분위기·특색·접근성·함께 둘러보기 좋은 명소를 종합해 선정했습니다.",
+    "en": "ViennaNow editorial ranking, not an official ranking or visitor review score. Criteria: iconic appeal for first-time visitors, atmosphere, distinctiveness, accessibility and nearby attractions."
+  },
+  "sourceUrls": [
+    "https://www.wien.info/en/now-on/christmas/christmas-markets-342664",
+    "https://www.wien.info/en/now-on/winter-in-vienna/winter-in-vienna-413266",
+    "https://presse.wien.gv.at/presse/2026/10/29/wiener-weihnachtsmaerkte-2026-15-maerkte-mit-insgesamt-814-staenden"
+  ],
+  "ranking": [
+    {
+      "rank": 1,
+      "marketId": "rathaus",
+      "hook": {
+        "ko": "비엔나를 처음 방문한다면 가장 먼저",
+        "en": "Best first stop for a first-time visitor"
+      },
+      "description": {
+        "ko": "시청사의 웅장한 외관과 크리스마스 조명, 넓은 시장이 한 장면에 들어옵니다. 관광객이 가장 쉽게 비엔나 크리스마스의 분위기를 느낄 수 있는 대표 장소입니다.",
+        "en": "City Hall, festive illumination and a grand setting make this the iconic starting point."
+      },
+      "tags": [
+        "대표성",
+        "야경",
+        "가족"
+      ]
+    },
+    {
+      "rank": 2,
+      "marketId": "schoenbrunn",
+      "hook": {
+        "ko": "황실 궁전 앞의 크리스마스",
+        "en": "Imperial Christmas"
+      },
+      "description": {
+        "ko": "쇤브룬 궁전을 배경으로 여러 선물·음식 부스를 즐기는 경험이 특별합니다. 궁전 관람과 함께 반나절을 보내기 좋습니다.",
+        "en": "The palace forecourt brings together historic imperial architecture and festive stalls."
+      },
+      "tags": [
+        "궁전",
+        "가족",
+        "사진"
+      ]
+    },
+    {
+      "rank": 3,
+      "marketId": "spittelberg",
+      "hook": {
+        "ko": "골목길의 감성은 이곳이 최고",
+        "en": "Best intimate neighborhood atmosphere"
+      },
+      "description": {
+        "ko": "아기자기한 골목에 이어지는 공예품 가게와 마켓 부스가 매력적입니다. 북적이는 대형 시장보다 산책과 소품 구경을 좋아하는 여행자에게 추천합니다.",
+        "en": "Winding historic lanes and small craft stalls make for an intimate stroll."
+      },
+      "tags": [
+        "골목",
+        "수공예",
+        "커플"
+      ]
+    },
+    {
+      "rank": 4,
+      "marketId": "karlsplatz",
+      "hook": {
+        "ko": "특별한 수공예품을 고르고 싶다면",
+        "en": "Best for handcrafted gifts"
+      },
+      "description": {
+        "ko": "카를 성당 앞에 열리는 아트 어드벤트는 수공예품과 독특한 선물을 구경하기 좋은 곳입니다. 성당 앞 광장이라는 배경도 인상적입니다.",
+        "en": "Art Advent is a good choice for distinctive handmade gifts by Karlskirche."
+      },
+      "tags": [
+        "수공예",
+        "선물",
+        "가족"
+      ]
+    },
+    {
+      "rank": 5,
+      "marketId": "belvedere",
+      "hook": {
+        "ko": "겨울 야경과 사진을 위한 마켓",
+        "en": "Most picturesque palace setting"
+      },
+      "description": {
+        "ko": "바로크 양식의 상벨베데레 궁전이 마켓 조명과 어우러집니다. 궁전 정원 산책이나 미술관 방문과 묶기 좋습니다.",
+        "en": "A photogenic setting around the Baroque Upper Belvedere."
+      },
+      "tags": [
+        "야경",
+        "궁전",
+        "사진"
+      ]
+    },
+    {
+      "rank": 6,
+      "marketId": "freyung",
+      "hook": {
+        "ko": "가장 전통적인 분위기",
+        "en": "Traditional Viennese atmosphere"
+      },
+      "description": {
+        "ko": "오래된 구시가지 광장에서 전통 공예품과 장식을 살펴볼 수 있습니다. 규모는 상대적으로 작지만 오래된 비엔나의 정취를 느끼기 좋습니다.",
+        "en": "A historic square known for a more traditional Advent-market mood."
+      },
+      "tags": [
+        "전통",
+        "공예",
+        "중심가"
+      ]
+    },
+    {
+      "rank": 7,
+      "marketId": "maria-theresien",
+      "hook": {
+        "ko": "박물관 사이의 멋진 광장",
+        "en": "Between grand museums"
+      },
+      "description": {
+        "ko": "예술사박물관과 자연사박물관 사이의 광장을 배경으로 마켓을 즐길 수 있습니다. 박물관지구와 라트하우스 코스에 연결하기 편합니다.",
+        "en": "A majestic square between the two famous museums, easy to combine with nearby sights."
+      },
+      "tags": [
+        "박물관",
+        "광장",
+        "도보"
+      ]
+    },
+    {
+      "rank": 8,
+      "marketId": "am-hof",
+      "hook": {
+        "ko": "구시가지 쇼핑과 함께",
+        "en": "Old-town shopping & crafts"
+      },
+      "description": {
+        "ko": "그라벤과 프라이융 사이의 구시가지 광장에 위치해 도보 코스로 묶기 좋습니다. 디자인 상품과 다양한 부스를 살펴보기 좋습니다.",
+        "en": "A convenient central market for strolling between old-town shopping streets."
+      },
+      "tags": [
+        "중심가",
+        "소품",
+        "도보"
+      ]
+    },
+    {
+      "rank": 9,
+      "marketId": "stephansplatz",
+      "hook": {
+        "ko": "대성당 옆의 도심 마켓",
+        "en": "Most convenient city-centre stop"
+      },
+      "description": {
+        "ko": "대성당을 중심으로 비엔나 시내를 관광한다면 자연스럽게 들를 수 있습니다. 규모보다 장소 자체의 상징성이 큽니다.",
+        "en": "An easy visit beside St Stephen’s Cathedral in the very heart of Vienna."
+      },
+      "tags": [
+        "대성당",
+        "중심가",
+        "짧은 방문"
+      ]
+    },
+    {
+      "rank": 10,
+      "marketId": "akh-campus",
+      "hook": {
+        "ko": "비엔나 현지인처럼 어울리기",
+        "en": "Courtyard village atmosphere"
+      },
+      "description": {
+        "ko": "옛 병원 건물의 대학 캠퍼스 안뜰에 펼쳐지는 마켓입니다. 친구끼리 만나 따뜻한 음료를 마시며 오래 머무르기 좋은 분위기입니다.",
+        "en": "A lively Christmas village in the university campus courtyards."
+      },
+      "tags": [
+        "캠퍼스",
+        "친구",
+        "현지"
+      ]
+    },
+    {
+      "rank": 11,
+      "marketId": "riesenrad",
+      "hook": {
+        "ko": "대관람차와 함께 즐기는 겨울밤",
+        "en": "Prater winter market"
+      },
+      "description": {
+        "ko": "프라터 대관람차 근처의 겨울 행사로 놀이공원과 함께 즐기기 좋습니다. 전통적인 광장형 마켓과는 다른 경험을 제공합니다.",
+        "en": "A winter market by the Giant Ferris Wheel, great alongside the Prater attractions."
+      },
+      "tags": [
+        "놀이공원",
+        "야경",
+        "가족"
+      ]
+    },
+    {
+      "rank": 12,
+      "marketId": "schwarzenberg",
+      "hook": {
+        "ko": "카를스플라츠와 연결하기 좋은 신흥 마켓",
+        "en": "Newer square-side stop"
+      },
+      "description": {
+        "ko": "2026년 시 공식 목록에 포함된 광장형 마켓입니다. 카를스플라츠와 벨베데레 사이 동선에 넣기 좋으며, 새로운 행사이므로 실제 분위기는 확인하면서 소개해야 합니다.",
+        "en": "A 2026-listed market convenient for pairing with Karlsplatz and Belvedere; atmosphere still being established."
+      },
+      "tags": [
+        "2026",
+        "광장",
+        "동선"
+      ]
+    }
+  ],
+  "photos": [
+    {
+      "marketId": "rathaus",
+      "file": "Wien - Christkindlmarkt, Rathausplatz.JPG",
+      "creator": "C.Stadler/Bwag",
+      "year": 2017,
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Wien_-_Christkindlmarkt%2C_Rathausplatz.JPG",
+      "url": "https://commons.wikimedia.org/w/index.php?title=Special:Redirect/file/Wien_-_Christkindlmarkt%2C_Rathausplatz.JPG&width=960",
+      "kind": "historical_market_photo",
+      "reviewedOn": "2026-12-12",
+      "cropNote": "Displayed with object-fit cover; original available via source link"
+    },
+    {
+      "marketId": "rathaus",
+      "file": "Rathaus Wien Christkindlmarkt Front Panorama.jpg",
+      "creator": "Böhringer Friedrich",
+      "year": 2012,
+      "license": "CC BY-SA 3.0 AT",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/at/",
+      "source": "https://commons.wikimedia.org/wiki/File:Rathaus_Wien_Christkindlmarkt_Front_Panorama.jpg",
+      "url": "https://commons.wikimedia.org/w/index.php?title=Special:Redirect/file/Rathaus_Wien_Christkindlmarkt_Front_Panorama.jpg&width=960",
+      "kind": "historical_market_photo",
+      "reviewedOn": "2026-12-12",
+      "cropNote": "Displayed with object-fit cover; original available via source link"
+    },
+    {
+      "marketId": "schoenbrunn",
+      "file": "Weihnachtsmarkt Schoenbrunn.jpg",
+      "creator": "Mabit1",
+      "year": 2026,
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Weihnachtsmarkt_Schoenbrunn.jpg",
+      "url": "https://commons.wikimedia.org/w/index.php?title=Special:Redirect/file/Weihnachtsmarkt_Schoenbrunn.jpg&width=960",
+      "kind": "historical_market_photo",
+      "reviewedOn": "2026-12-12",
+      "cropNote": "Displayed with object-fit cover; original available via source link"
+    },
+    {
+      "marketId": "schoenbrunn",
+      "file": "Weihnachtsmarkt Schönbrunn 2023 01.jpg",
+      "creator": "Funke",
+      "year": 2023,
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Weihnachtsmarkt_Sch%C3%B6nbrunn_2023_01.jpg",
+      "url": "https://commons.wikimedia.org/w/index.php?title=Special:Redirect/file/Weihnachtsmarkt_Sch%C3%B6nbrunn_2023_01.jpg&width=960",
+      "kind": "historical_market_photo",
+      "reviewedOn": "2026-12-12",
+      "cropNote": "Displayed with object-fit cover; original available via source link"
+    },
+    {
+      "marketId": "schoenbrunn",
+      "file": "Weihnachtsmarkt Schönbrunn 2023 02.jpg",
+      "creator": "Funke",
+      "year": 2023,
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Weihnachtsmarkt_Sch%C3%B6nbrunn_2023_02.jpg",
+      "url": "https://commons.wikimedia.org/w/index.php?title=Special:Redirect/file/Weihnachtsmarkt_Sch%C3%B6nbrunn_2023_02.jpg&width=960",
+      "kind": "historical_market_photo",
+      "reviewedOn": "2026-12-12",
+      "cropNote": "Displayed with object-fit cover; original available via source link"
+    },
+    {
+      "marketId": "spittelberg",
+      "file": "Spittelberg Weihnachtsmarkt 2023 01.jpg",
+      "creator": "Geolina163",
+      "year": 2023,
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Spittelberg_Weihnachtsmarkt_2023_01.jpg",
+      "url": "https://commons.wikimedia.org/w/index.php?title=Special:Redirect/file/Spittelberg_Weihnachtsmarkt_2023_01.jpg&width=960",
+      "kind": "historical_market_photo",
+      "reviewedOn": "2026-12-12",
+      "cropNote": "Displayed with object-fit cover; original available via source link"
+    },
+    {
+      "marketId": "spittelberg",
+      "file": "Spittelberg Weihnachtsmarkt 2023 02.jpg",
+      "creator": "Geolina163",
+      "year": 2023,
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Spittelberg_Weihnachtsmarkt_2023_02.jpg",
+      "url": "https://commons.wikimedia.org/w/index.php?title=Special:Redirect/file/Spittelberg_Weihnachtsmarkt_2023_02.jpg&width=960",
+      "kind": "historical_market_photo",
+      "reviewedOn": "2026-12-12",
+      "cropNote": "Displayed with object-fit cover; original available via source link"
+    },
+    {
+      "marketId": "karlsplatz",
+      "file": "Resselpark Weihnachtsmarkt 2023 01.jpg",
+      "creator": "Geolina163",
+      "year": 2023,
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Resselpark_Weihnachtsmarkt_2023_01.jpg",
+      "url": "https://commons.wikimedia.org/w/index.php?title=Special:Redirect/file/Resselpark_Weihnachtsmarkt_2023_01.jpg&width=960",
+      "kind": "historical_market_photo",
+      "reviewedOn": "2026-12-12",
+      "cropNote": "Displayed with object-fit cover; original available via source link"
+    },
+    {
+      "marketId": "belvedere",
+      "file": "Oberes Belvedere Weihnachtsmarkt 2023.jpg",
+      "creator": "Geolina163",
+      "year": 2023,
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Oberes_Belvedere_Weihnachtsmarkt_2023.jpg",
+      "url": "https://commons.wikimedia.org/w/index.php?title=Special:Redirect/file/Oberes_Belvedere_Weihnachtsmarkt_2023.jpg&width=960",
+      "kind": "historical_market_photo",
+      "reviewedOn": "2026-12-12",
+      "cropNote": "Displayed with object-fit cover; original available via source link"
+    },
+    {
+      "marketId": "belvedere",
+      "file": "Oberes Belvedere Weihnachtsmarkt 2023 1.jpg",
+      "creator": "Geolina163",
+      "year": 2023,
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Oberes_Belvedere_Weihnachtsmarkt_2023_1.jpg",
+      "url": "https://commons.wikimedia.org/w/index.php?title=Special:Redirect/file/Oberes_Belvedere_Weihnachtsmarkt_2023_1.jpg&width=960",
+      "kind": "historical_market_photo",
+      "reviewedOn": "2026-12-12",
+      "cropNote": "Displayed with object-fit cover; original available via source link"
+    },
+    {
+      "marketId": "freyung",
+      "file": "Freyung Weihnachtsmarkt 2023.jpg",
+      "creator": "Geolina163",
+      "year": 2023,
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Freyung_Weihnachtsmarkt_2023.jpg",
+      "url": "https://commons.wikimedia.org/w/index.php?title=Special:Redirect/file/Freyung_Weihnachtsmarkt_2023.jpg&width=960",
+      "kind": "historical_market_photo",
+      "reviewedOn": "2026-12-12",
+      "cropNote": "Displayed with object-fit cover; original available via source link"
+    },
+    {
+      "marketId": "freyung",
+      "file": "Freyung Gablonzer Weihnachtsschmuck 01.jpg",
+      "creator": "Geolina163",
+      "year": 2023,
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Freyung_Gablonzer_Weihnachtsschmuck_01.jpg",
+      "url": "https://commons.wikimedia.org/w/index.php?title=Special:Redirect/file/Freyung_Gablonzer_Weihnachtsschmuck_01.jpg&width=960",
+      "kind": "historical_market_photo",
+      "reviewedOn": "2026-12-12",
+      "cropNote": "Displayed with object-fit cover; original available via source link"
+    },
+    {
+      "marketId": "maria-theresien",
+      "file": "Maria Theresien Platz Weihnachtsmarkt 2023 1.jpg",
+      "creator": "Geolina163",
+      "year": 2023,
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Maria_Theresien_Platz_Weihnachtsmarkt_2023_1.jpg",
+      "url": "https://commons.wikimedia.org/w/index.php?title=Special:Redirect/file/Maria_Theresien_Platz_Weihnachtsmarkt_2023_1.jpg&width=960",
+      "kind": "historical_market_photo",
+      "reviewedOn": "2026-12-12",
+      "cropNote": "Displayed with object-fit cover; original available via source link"
+    },
+    {
+      "marketId": "maria-theresien",
+      "file": "Maria Theresien Platz Weihnachtsmarkt 2023 2.jpg",
+      "creator": "Geolina163",
+      "year": 2023,
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Maria_Theresien_Platz_Weihnachtsmarkt_2023_2.jpg",
+      "url": "https://commons.wikimedia.org/w/index.php?title=Special:Redirect/file/Maria_Theresien_Platz_Weihnachtsmarkt_2023_2.jpg&width=960",
+      "kind": "historical_market_photo",
+      "reviewedOn": "2026-12-12",
+      "cropNote": "Displayed with object-fit cover; original available via source link"
+    },
+    {
+      "marketId": "am-hof",
+      "file": "Wien, Am Hof, Weihnachtsmarkt.jpg",
+      "creator": "Palickap",
+      "year": 2018,
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Wien%2C_Am_Hof%2C_Weihnachtsmarkt.jpg",
+      "url": "https://commons.wikimedia.org/w/index.php?title=Special:Redirect/file/Wien%2C_Am_Hof%2C_Weihnachtsmarkt.jpg&width=960",
+      "kind": "historical_market_photo",
+      "reviewedOn": "2026-12-12",
+      "cropNote": "Displayed with object-fit cover; original available via source link"
+    },
+    {
+      "marketId": "stephansplatz",
+      "file": "Stephansplatz Weihnachtsmarkt 2023 01.jpg",
+      "creator": "Geolina163",
+      "year": 2023,
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Stephansplatz_Weihnachtsmarkt_2023_01.jpg",
+      "url": "https://commons.wikimedia.org/w/index.php?title=Special:Redirect/file/Stephansplatz_Weihnachtsmarkt_2023_01.jpg&width=960",
+      "kind": "historical_market_photo",
+      "reviewedOn": "2026-12-12",
+      "cropNote": "Displayed with object-fit cover; original available via source link"
+    },
+    {
+      "marketId": "stephansplatz",
+      "file": "Stephansplatz Weihnachtsmarkt 2023 02.jpg",
+      "creator": "Geolina163",
+      "year": 2023,
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Stephansplatz_Weihnachtsmarkt_2023_02.jpg",
+      "url": "https://commons.wikimedia.org/w/index.php?title=Special:Redirect/file/Stephansplatz_Weihnachtsmarkt_2023_02.jpg&width=960",
+      "kind": "historical_market_photo",
+      "reviewedOn": "2026-12-12",
+      "cropNote": "Displayed with object-fit cover; original available via source link"
+    },
+    {
+      "marketId": "stephansplatz",
+      "file": "Stephansplatz Weihnachtsmarkt 2023 07.jpg",
+      "creator": "Geolina163",
+      "year": 2023,
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Stephansplatz_Weihnachtsmarkt_2023_07.jpg",
+      "url": "https://commons.wikimedia.org/w/index.php?title=Special:Redirect/file/Stephansplatz_Weihnachtsmarkt_2023_07.jpg&width=960",
+      "kind": "historical_market_photo",
+      "reviewedOn": "2026-12-12",
+      "cropNote": "Displayed with object-fit cover; original available via source link"
+    },
+    {
+      "marketId": "akh-campus",
+      "file": "Altes AKH Weihnachtsmarkt.jpg",
+      "creator": "Ziarko j",
+      "year": 2012,
+      "license": "CC BY-SA 3.0 AT",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/at/",
+      "source": "https://commons.wikimedia.org/wiki/File:Altes_AKH_Weihnachtsmarkt.jpg",
+      "url": "https://commons.wikimedia.org/w/index.php?title=Special:Redirect/file/Altes_AKH_Weihnachtsmarkt.jpg&width=960",
+      "kind": "historical_market_photo",
+      "reviewedOn": "2026-12-12",
+      "cropNote": "Displayed with object-fit cover; original available via source link"
+    },
+    {
+      "marketId": "riesenrad",
+      "file": "Wintermarkt am Riesenradplatz im Prater 2016.jpg",
+      "creator": "Manfred Werner (Tsui)",
+      "year": 2016,
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Wintermarkt_am_Riesenradplatz_im_Prater_2016.jpg",
+      "url": "https://commons.wikimedia.org/w/index.php?title=Special:Redirect/file/Wintermarkt_am_Riesenradplatz_im_Prater_2016.jpg&width=960",
+      "kind": "historical_market_photo",
+      "reviewedOn": "2026-12-12",
+      "cropNote": "Displayed with object-fit cover; original available via source link"
+    }
+  ]
+}
