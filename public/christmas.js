@@ -7,7 +7,7 @@ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const https=url=>{try{const u=new URL(String(url));return u.protocol==='https:'?u.href:null}catch{return null}};
 const today=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Vienna',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
 const localeDate=date=>date?date.replace(/^\d{4}-/,'').replace('-','/'):null;
-let markets=[],photoManifest=new Map(),map=null,pins=null,blueDot=null,gpsWatch=null,lastFocus=null;
+let markets=[],photoManifest=new Map(),map=null,pins=null,blueDot=null,gpsWatch=null,lastFocus=null,gpsFollowing=false;
 const ui={lang:'ko',type:'all',filter:'all',view:'map',date:today(),query:'',matching:[],selected:null};
 try{ui.lang=JSON.parse(localStorage.getItem('viennanow_p9')||localStorage.getItem('viennanow_p8')||'{}').contentLang==='en'?'en':'ko'}catch{}
 const words={
@@ -63,7 +63,7 @@ function imgFor(m){return photoManifest.get(m.photoPlaceId)||null}
 function imgHtml(m,detail=false){
  const p=imgFor(m);
  if(!p||!https(p.url))return '<span class="xmas-emoji" aria-hidden="true">🎄</span>';
- return `<span class="xmas-emoji" aria-hidden="true">🎄</span><img src="${esc(p.url)}" loading="lazy" alt="${esc(ui.lang==='en'?'Nearby venue landmark, not market stalls':'해당 마켓 주변의 장소 사진(마켓 사진 아님)')}" onerror="this.remove()"><span class="xmas-venue">${esc(w('venue'))}</span>`;
+ return `<img src="${esc(p.url)}" loading="lazy" alt="${esc(ui.lang==='en'?'Nearby venue landmark, not market stalls':'해당 마켓 주변의 장소 사진(마켓 사진 아님)')}" onerror="this.remove()"><span class="xmas-venue">${esc(w('venue'))}</span>`;
 }
 function renderList(){
  const root=$('xmas-list');
@@ -91,6 +91,7 @@ function initMap(){
  const target=$('xmas-map');
  if(!window.L){target.innerHTML='<div class="xmas-error">'+esc(ui.lang==='en'?'Map library unavailable. Use photo list or retry.':'지도 라이브러리를 불러오지 못했습니다. 사진 목록을 이용해 주세요.')+'</div>';return;}
  map=L.map(target,{zoomControl:true,scrollWheelZoom:true,zoomSnap:.5}).setView([48.208,16.365],12);
+ map.on('dragstart',()=>{gpsFollowing=false});
  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a>'}).addTo(map);
  pins=L.layerGroup().addTo(map);
 }
@@ -125,7 +126,7 @@ function updateText(){
  for(const [id,key] of Object.entries(mapping))$('xmas-'+id).textContent=w(key);
  $('xmas-view-map').textContent=w('map');$('xmas-view-list').textContent=w('list');
  $('xmas-fit-label').textContent=w('allMap');$('xmas-locate-label').textContent=w('locate');
- $('xmas-map-note').textContent=w('mapNote');$('xmas-notice').textContent=w('foot');
+ $('xmas-map-note').textContent=w('mapNote');$('xmas-notice').textContent=w('foot')+' · '+(ui.lang==='en'?'Map locations: City of Vienna Open Data (CC BY 4.0) / OpenStreetMap contributors (ODbL).':'지도 좌표: 비엔나 시 공개데이터(CC BY 4.0) / OpenStreetMap 기여자(ODbL).');
  $('xmas-back-home').textContent=ui.lang==='en'?'‹ ViennaNow home':'‹ ViennaNow 홈으로';
  $('xmas-privacy').textContent=ui.lang==='en'?'Privacy policy':'개인정보처리방침';
  $('xmas-language').textContent=ui.lang==='en'?'한국어':'EN';
@@ -140,7 +141,7 @@ function detail(m){
  const period=m.schedule.start&&m.schedule.end?m.schedule.start+' — '+m.schedule.end:w('pending');
  const hours=st.hours?st.hours.open+'–'+st.hours.close:(ui.lang==='en'?'Not verified':'확인되지 않음');
  const dd=(label,value)=>`<dt>${esc(label)}</dt><dd>${esc(value)}</dd>`;
- const photoHtml=p&&https(p.url)?`<img class="xmas-detail-photo" src="${esc(p.url)}" alt="${esc(w('venue'))}" onerror="this.remove()"><div class="xmas-photo-credit">${esc(w('venue'))} · ${esc(w('photo'))}${esc(p.creator||'')} · ${esc(p.license||'')} · <a target="_blank" rel="noopener noreferrer" href="${esc(https(p.source)||'#')}">${esc(ui.lang==='en'?'Original photo and credits':'원본 사진·출처')}</a></div>`:'';
+ const photoHtml=p&&https(p.url)?`<img class="xmas-detail-photo" src="${esc(p.url)}" alt="${esc(w('venue'))}" onerror="this.remove()"><div class="xmas-photo-credit">${esc(w('venue'))} · ${esc(w('photo'))}${esc(p.creator||'')} · <a target="_blank" rel="noopener noreferrer" href="${esc(https(p.licenseUrl)||'#')}">${esc(p.license||'')}</a> · <a target="_blank" rel="noopener noreferrer" href="${esc(https(p.source)||'#')}">${esc(ui.lang==='en'?'Original photo and credits':'원본 사진·출처')}</a></div>`:'';
  const root=$('xmas-detail-root');root.innerHTML=`<article class="xmas-detail" role="dialog" aria-modal="true" aria-label="${esc(labelOf(m))}">
   <button type="button" class="xmas-detail-close" data-close="1">${esc(w('back'))} ✕</button>
   <h2>${esc(labelOf(m))}</h2><div class="xmas-detail-sub">${esc(m.name.de)} · ${esc(m.district)}. Bezirk</div>
@@ -170,6 +171,7 @@ function showOnMap(id){
  requestAnimationFrame(()=>{map?.invalidateSize();map?.setView([m.location.lat,m.location.lon],15);});
 }
 function gps(){
+ gpsFollowing=true;
  if(!navigator.geolocation){alert(w('gpsNo'));return;}
  if(gpsWatch!==null){navigator.geolocation.clearWatch(gpsWatch);gpsWatch=null;}
  gpsWatch=navigator.geolocation.watchPosition(pos=>{
@@ -179,6 +181,7 @@ function gps(){
    blueDot=L.circleMarker(p,{radius:8,color:'white',weight:3,fillColor:'#147fdf',fillOpacity:1,interactive:false}).addTo(map);
    map.setView(p,Math.max(map.getZoom(),14));
   } else blueDot.setLatLng(p);
+  if(gpsFollowing)map.panTo(p,{animate:false});
   lastFocus=p;
  },err=>{if(err.code===1)alert(w('gpsDenied'));else alert(w('gpsNo'));},{enableHighAccuracy:true,maximumAge:0,timeout:14000});
 }
@@ -191,7 +194,7 @@ function setup(){
  $('xmas-view-list').addEventListener('click',()=>{ui.view='list';update()});
  $('xmas-language').addEventListener('click',()=>{ui.lang=ui.lang==='en'?'ko':'en';updateText();update()});
  $('xmas-fit').addEventListener('click',fitAll);
- $('xmas-locate').addEventListener('click',()=>{if(lastFocus&&map)map.panTo(lastFocus);else gps()});
+ $('xmas-locate').addEventListener('click',()=>{gpsFollowing=true;if(lastFocus&&map)map.panTo(lastFocus);else gps()});
  document.addEventListener('click',e=>{
   const market=e.target.closest('[data-market]');
   if(market){const m=markets.find(x=>x.id===market.dataset.market);if(m)detail(m);return;}
