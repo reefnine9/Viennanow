@@ -30,3 +30,11 @@
 .wg-rank-photo .wg-photo-fallback{height:100%;min-height:180px}
 .wg-rank-thumbs .wg-photo-open{cursor:zoom-in}
 .wg-gallery-card button{cursor:zoom-in}
+
+/* Mobile visual QA: keep the gallery attractive during lazy image loading. */
+.wg-gallery-card button{position:relative;isolation:isolate}
+.wg-gallery-card button::before{content:"🎄";position:absolute;inset:0;display:grid;place-items:center;
+ background:linear-gradient(135deg,#234b4a,#89694e);color:#fff;font-size:26px;
+ z-index:0;pointer-events:none}
+.wg-gallery-card img{position:relative;z-index:1;background:transparent}
+.wg-gallery-card small{font-size:10px;line-height:1.55}
