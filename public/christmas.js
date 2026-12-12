@@ -140,6 +140,20 @@ function christmasBasemap(){
  };
  return layer.addTo(map);
 }
+async function ensureChristmasLeaflet(){
+ if(window.L)return true;
+ return new Promise(resolve=>{
+  let finished=false;
+  const script=document.createElement('script');
+  const end=ok=>{if(finished)return;finished=true;clearTimeout(timer);resolve(ok)};
+  const timer=setTimeout(()=>end(!!window.L),6500);
+  script.src='https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js';
+  script.async=true;
+  script.onload=()=>end(!!window.L);
+  script.onerror=()=>end(false);
+  document.head.appendChild(script);
+ });
+}
 function initMap(){
  const target=$('xmas-map');
  if(!window.L){target.innerHTML='<div class="xmas-error">'+esc(ui.lang==='en'?'Map library unavailable. Use photo list or retry.':'지도 라이브러리를 불러오지 못했습니다. 사진 목록을 이용해 주세요.')+'</div>';return;}
@@ -270,7 +284,9 @@ async function initialize(){
   if(!catalog||!Array.isArray(catalog.markets)||catalog.markets.length<15)throw Error('catalog structure');
   markets=catalog.markets;
   photoManifest=new Map(photos.map(p=>[p.placeId,p]));
-  updateText();initMap();update();
+  updateText();update();
+  await ensureChristmasLeaflet();
+  initMap();update();
   // The initial map opens on walkable inner-city markets; 'Show all' includes the outer districts.
   requestAnimationFrame(()=>map?.invalidateSize());
  }catch(e){$('xmas-map-wrap').hidden=true;$('xmas-list').hidden=false;$('xmas-list').innerHTML='<div class="xmas-error">'+esc(w('error'))+'</div>';$('xmas-notice').textContent=w('error');}
