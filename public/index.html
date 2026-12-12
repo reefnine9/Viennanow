@@ -1315,12 +1315,12 @@ function vnChristmasHomeCard(){
  const viennaDay=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Vienna',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
  if(viennaDay<'2026-11-01'||viennaDay>'2027-01-06')return '';
  const en=state.contentLang==='en';
- return `<a class="vn66-xmas-promo" href="/christmas.html" aria-label="${en?'Open Vienna Christmas markets map':'비엔나 크리스마스 마켓 지도 열기'}">
+ return `<a class="vn66-xmas-promo" href="/christmas-guide.html" aria-label="${en?'Open Vienna Christmas markets guide and rankings':'비엔나 크리스마스 마켓 소개와 추천 순위 열기'}">
   <span class="vn66-xmas-snow" aria-hidden="true">❄</span>
   <span class="vn66-xmas-kicker">2026/27 · WINTER SPECIAL</span>
   <span class="vn66-xmas-title">${en?'🎄 Vienna Christmas Markets':'🎄 비엔나 크리스마스 마켓'}</span>
-  <span class="vn66-xmas-sub">${en?'22 markets and winter events · Explore locations on one map':'마켓·겨울 행사 22곳 · 전체 위치를 한눈에'}</span>
-  <span class="vn66-xmas-cta">${en?'Explore markets & map':'마켓 지도와 영업정보 보기'} <span aria-hidden="true">↗</span></span>
+  <span class="vn66-xmas-sub">${en?'Top 12 recommendations · 28 photos · All-market map':'추천 TOP 12 · 사진 28장 · 마켓 전체 지도'}</span>
+  <span class="vn66-xmas-cta">${en?'See our Christmas guide':'크리스마스 가이드 보기'} <span aria-hidden="true">↗</span></span>
  </a>`;
 }
 function home(){
