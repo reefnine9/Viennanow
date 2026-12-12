@@ -4,6 +4,7 @@ on:
     branches: [main]
     paths:
       - 'scripts/christmas-guide-mobile-visual.mjs'
+      - '.github/workflows/christmas-guide-visual-qa.yml'
   workflow_dispatch:
 permissions:
   contents: read
