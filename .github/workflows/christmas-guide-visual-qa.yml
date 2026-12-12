@@ -1,0 +1,34 @@
+name: ViennaNow Christmas guide visual mobile QA
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/christmas-guide-mobile-visual.mjs'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  visual:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    container:
+      image: mcr.microsoft.com/playwright:v1.56.1-noble
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install browser tooling
+        run: npm install --no-save --package-lock=false playwright@1.56.1
+      - name: Start local website
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory public >/tmp/viennanow-visual-http.log 2>&1 &
+          for i in $(seq 1 30); do if curl -fsS http://127.0.0.1:8765/christmas-guide.html -o /dev/null; then exit 0; fi; sleep 1; done
+          exit 1
+      - name: Capture actual mobile guide screens and check responsive sizing
+        run: node scripts/christmas-guide-mobile-visual.mjs
+      - name: Upload screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: christmas-guide-mobile-screenshots
+          path: artifacts/christmas-guide-visual/*.jpg
+          if-no-files-found: warn
+          retention-days: 1
