@@ -57,8 +57,12 @@ try{
  if(isSeason){
   const promo=page.locator('.home21 > a.vn66-xmas-promo');
   assert.equal(await promo.count(),1,'Christmas banner displayed as first home item');
-  assert.equal(await promo.getAttribute('href'),'/christmas.html');
+  assert.equal(await promo.getAttribute('href'),'/christmas-guide.html');
   await promo.click();
+  await page.waitForURL(/\/christmas-guide\.html/);
+  await page.waitForSelector('.wg-rank',{timeout:15000});
+  assert.equal(await page.locator('.wg-rank').count(),12);
+  await page.getByRole('link',{name:/전체 지도 보기|Explore all on the map/}).first().click();
   await page.waitForURL(/\/christmas\.html/);
   await page.waitForFunction(()=>document.querySelectorAll('.xmas-pin').length===17);
  }
