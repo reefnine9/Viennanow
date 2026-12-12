@@ -51,7 +51,7 @@ ViennaNow 1.0 update
 
 - [x] Source regression tests pass on latest main branch before building.
 - [x] Mobile browser tests pass on latest main branch before building.
-- [ ] Signed versionCode 10 AAB creation and R8 check must finish successfully.
+- [x] Signed versionCode 10 AAB creation and R8 validation completed successfully on 12 Dec 2026: https://github.com/reefnine9/Viennanow/actions/runs/48964624097 (artifact expires 15 Dec 2026, 10:45 UTC).
 - [ ] Confirm Google Play's currently highest uploaded versionCode is < 10.
 - [ ] **Required: finalize** `/privacy.html` (currently states 'Pre-release draft'). Provide real data controller contact, accurate data processing disclosures, legal basis, retention and third-party providers; review with qualified operator.
 - [ ] **Required: finalize** `/legal.html` (currently 'Operator identification pending'), with true operator identification and applicable Impressum details. Do not invent personal or company information.
