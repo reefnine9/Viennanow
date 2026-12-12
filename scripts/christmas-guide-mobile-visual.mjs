@@ -53,7 +53,7 @@ for(const width of widths){
   for(let i=0;i<b64.length;i+=3200)console.log('VN_SCREENSHOT|'+label+'|'+(i/3200)+'|'+b64.slice(i,i+3200));
  };
  await shot('home-'+width,null);
- if(width===390){await shot('ranking-390','#wg-ranking');await shot('gallery-390','#wg-gallery');}
+ if(width===390){await shot('ranking-390','#wg-rank-rathaus');await shot('gallery-390','#wg-gallery');}
  await context.close();
 }
 console.log('MOBILE_DIAGNOSTICS_JSON='+JSON.stringify(all));
