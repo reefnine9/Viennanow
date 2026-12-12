@@ -87,13 +87,67 @@ function icon(selected=false){
  return L.divIcon({className:'xmas-leaflet-icon',html:`<div class="xmas-pin${selected?' selected':''}" aria-label="Christmas market">🎄</div>`,iconSize:[30,30],iconAnchor:[15,15],popupAnchor:[0,-15]});
 }
 const co=m=>m.location.lat!==null&&Number.isFinite(m.location.lat)&&Number.isFinite(m.location.lon);
+/* Vienna city basemap first; fall back per tile if the service fails or stalls.
+   No tile prefetch, no hidden map requests, and keep both data providers attributed. */
+function christmasBasemap(){
+ const osm='https://tile.openstreetmap.org/{z}/{x}/{y}.png';
+ const layer=L.tileLayer(osm,{
+  maxZoom:19,keepBuffer:2,updateWhenIdle:true,
+  referrerPolicy:'strict-origin-when-cross-origin',
+  attribution:'<a href="https://basemap.at/" target="_blank" rel="noopener noreferrer">basemap.at</a> · © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a>'
+ });
+ const pending=new WeakMap();
+ layer.on('tileunload',({tile})=>{
+  const timer=pending.get(tile);
+  if(timer)clearTimeout(timer);
+  pending.delete(tile);
+  tile.onload=null;tile.onerror=null;
+ });
+ layer.on('tileerror',()=>{
+  const status=$('xmas-map-status');
+  if(status){status.hidden=false;status.textContent=ui.lang==='en'?'The map background could not be loaded. Check your connection or use Photo list.':'지도 배경을 불러오지 못했습니다. 연결을 확인하거나 사진 목록을 이용해 주세요.';}
+ });
+ layer.on('tileload',()=>{const status=$('xmas-map-status');if(status)status.hidden=true;});
+ layer.createTile=function(coords,done){
+  const tile=document.createElement('img');
+  const vienna='https://mapsneu.wien.gv.at/basemap/bmaphidpi/normal/google3857/'+coords.z+'/'+coords.y+'/'+coords.x+'.jpeg';
+  const fallback=this.getTileUrl(coords);
+  let index=0,finished=false;
+  const urls=[vienna,fallback];
+  const complete=error=>{
+   if(finished)return;
+   finished=true;
+   const pendingTimer=pending.get(tile);
+   if(pendingTimer)clearTimeout(pendingTimer);
+   pending.delete(tile);
+   done(error,tile);
+  };
+  const loadNext=()=>{
+   if(finished)return;
+   const old=pending.get(tile);
+   if(old)clearTimeout(old);
+   pending.delete(tile);
+   if(index>=urls.length){complete(new Error('Both basemap providers unavailable'));return;}
+   tile.onload=()=>complete(null);
+   tile.onerror=()=>loadNext();
+   tile.src=urls[index++];
+   if(index<urls.length)pending.set(tile,setTimeout(loadNext,1800));
+  };
+  tile.alt='';
+  tile.referrerPolicy=this.options.referrerPolicy;
+  loadNext();
+  return tile;
+ };
+ return layer.addTo(map);
+}
 function initMap(){
  const target=$('xmas-map');
  if(!window.L){target.innerHTML='<div class="xmas-error">'+esc(ui.lang==='en'?'Map library unavailable. Use photo list or retry.':'지도 라이브러리를 불러오지 못했습니다. 사진 목록을 이용해 주세요.')+'</div>';return;}
- map=L.map(target,{zoomControl:true,scrollWheelZoom:true,zoomSnap:.5}).setView([48.208,16.365],12);
+ map=L.map(target,{zoomControl:true,scrollWheelZoom:true,zoomSnap:.5,zoomDelta:1}).setView([48.209,16.364],13);
  map.on('dragstart',()=>{gpsFollowing=false});
- L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a>'}).addTo(map);
+ christmasBasemap();
  pins=L.layerGroup().addTo(map);
+ requestAnimationFrame(()=>map?.invalidateSize());
 }
 function displayOnMap(){
  if(!map)return;
@@ -108,6 +162,7 @@ function displayOnMap(){
 }
 function fitAll(){
  if(!map)return;
+ gpsFollowing=false;
  const places=ui.matching.filter(co);
  if(!places.length){map.setView([48.208,16.365],12);return;}
  const bounds=L.latLngBounds(places.map(m=>[m.location.lat,m.location.lon]));
@@ -215,7 +270,9 @@ async function initialize(){
   if(!catalog||!Array.isArray(catalog.markets)||catalog.markets.length<15)throw Error('catalog structure');
   markets=catalog.markets;
   photoManifest=new Map(photos.map(p=>[p.placeId,p]));
-  updateText();initMap();update();fitAll();
+  updateText();initMap();update();
+  // The initial map opens on walkable inner-city markets; 'Show all' includes the outer districts.
+  requestAnimationFrame(()=>map?.invalidateSize());
  }catch(e){$('xmas-map-wrap').hidden=true;$('xmas-list').hidden=false;$('xmas-list').innerHTML='<div class="xmas-error">'+esc(w('error'))+'</div>';$('xmas-notice').textContent=w('error');}
 }
 initialize();
