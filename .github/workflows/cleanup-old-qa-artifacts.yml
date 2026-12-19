@@ -1,0 +1,85 @@
+name: Clean up old ViennaNow mobile QA artifacts
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/cleanup-old-qa-artifacts.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: write
+jobs:
+  delete-old-mobile-qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Delete only stale mobile-browser-qa artifacts
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          python3 - <<'PY'
+          import json, os, sys, time
+          from urllib.request import Request, urlopen
+          from urllib.error import HTTPError
+
+          repo = os.environ['GH_REPO']
+          token = os.environ['GH_TOKEN']
+          prefix = f'https://api.github.com/repos/{repo}'
+          headers = {
+              'Authorization': f'Bearer {token}',
+              'Accept': 'application/vnd.github+json',
+              'X-GitHub-Api-Version': '2022-11-28',
+              'User-Agent': 'viennanow-artifact-cleanup'
+          }
+          def call(method, path, retries=4):
+              for attempt in range(retries):
+                  try:
+                      with urlopen(Request(prefix+path, headers=headers, method=method), timeout=30) as resp:
+                          body = resp.read()
+                          return resp.status, (json.loads(body) if body else {})
+                  except HTTPError as error:
+                      if error.code == 404 and method == 'DELETE':
+                          return 404, {}
+                      if error.code in (429, 500, 502, 503, 504) and attempt+1 < retries:
+                          time.sleep(2**attempt)
+                          continue
+                      print(f'API error: {method} {path}: HTTP {error.code}', file=sys.stderr)
+                      raise
+
+          target = []
+          page = 1
+          while True:
+              _, data = call('GET', f'/actions/artifacts?per_page=100&page={page}')
+              artifacts = data.get('artifacts', [])
+              target.extend(item for item in artifacts if item.get('name') == 'mobile-browser-qa')
+              if len(artifacts) < 100:
+                  break
+              page += 1
+              if page > 100: raise RuntimeError('Unexpected pagination depth')
+          print(f'Exact-match target: {len(target)} artifacts, {sum(x["size_in_bytes"] for x in target)/1024**2:.1f} MiB')
+          print('Other names and Google Play AAB are preserved.')
+          deleted = 0
+          deleted_bytes = 0
+          for item in target:
+              status, _ = call('DELETE', f'/actions/artifacts/{item["id"]}')
+              if status in (204,404):
+                  deleted += 1
+                  deleted_bytes += item['size_in_bytes']
+              else:
+                  raise RuntimeError(f'Unexpected delete result for {item["id"]}: HTTP {status}')
+          print(f'Deleted {deleted} old mobile-browser-qa artifacts, approximately {deleted_bytes/1024**2:.1f} MiB.')
+          # Verify the exact named target is now absent, without affecting other artifact types.
+          remaining = []
+          page = 1
+          while True:
+              _, data = call('GET', f'/actions/artifacts?per_page=100&page={page}')
+              batch = data.get('artifacts', [])
+              remaining.extend(batch)
+              if len(batch) < 100: break
+              page += 1
+          target_left = [item for item in remaining if item.get('name') == 'mobile-browser-qa']
+          print(f'VERIFIED: {len(target_left)} mobile-browser-qa artifacts remain; {len(remaining)} artifacts of other types remain.')
+          if target_left:
+              sys.exit(1)
+          PY
