@@ -1,9 +1,5 @@
 name: Clean up old ViennaNow mobile QA artifacts
 on:
-  push:
-    branches: [main]
-    paths:
-      - '.github/workflows/cleanup-old-qa-artifacts.yml'
   workflow_dispatch:
 permissions:
   contents: read
